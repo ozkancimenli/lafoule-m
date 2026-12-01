@@ -53,11 +53,13 @@ export default function OutbreakPage() {
       <h1 className='font-bold text-4xl sm:text-6xl mb-6'>Outbreak</h1>
 
       <div className='max-w-3xl text-lg space-y-4'>
-        <p className='text-2xl font-semibold'>The end of the world is trending.</p>
+        <p className='text-2xl font-semibold'>
+          The end of the world is trending.
+        </p>
         <p>
-          Jade Ventura went live from a county jail cell in Ashford, Texas.
-          Then the locks glitched open, the deputies stopped answering, and her
-          chat started asking why the people in the hallway were not blinking.
+          Jade Ventura went live from a county jail cell in Ashford, Texas. Then
+          the locks glitched open, the deputies stopped answering, and her chat
+          started asking why the people in the hallway were not blinking.
         </p>
         <p>
           Outbreak is a first-person co-op shooter. You and up to three friends
@@ -99,7 +101,11 @@ export default function OutbreakPage() {
       </section>
 
       <p className='mt-12 text-dark/60 dark:text-light/60'>
-        Questions? <Link href='/contact' className='underline underline-offset-2'>Get in touch</Link>.
+        Questions?{' '}
+        <Link href='/contact' className='underline underline-offset-2'>
+          Get in touch
+        </Link>
+        .
       </p>
     </article>
   );

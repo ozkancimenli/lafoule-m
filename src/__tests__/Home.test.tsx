@@ -41,7 +41,9 @@ describe('Home Page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /I make games/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Outbreak' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Outbreak' })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Marblinco: Robot Run' })
     ).toBeInTheDocument();

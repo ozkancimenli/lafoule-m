@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const APP_STORE = 'https://apps.apple.com/us/app/marblinco-robot-run/id6838980223';
+const APP_STORE =
+  'https://apps.apple.com/us/app/marblinco-robot-run/id6838980223';
 
 export const metadata = {
   title: 'Marblinco: Robot Run — free on the App Store',
@@ -16,7 +17,10 @@ export const metadata = {
 };
 
 const shots = [
-  { src: '/marblinco/shots/1.jpg', alt: 'Marblinco running down a neon street' },
+  {
+    src: '/marblinco/shots/1.jpg',
+    alt: 'Marblinco running down a neon street',
+  },
   { src: '/marblinco/shots/2.jpg', alt: 'Marblinco gameplay screenshot' },
   { src: '/marblinco/shots/3.jpg', alt: 'Marblinco gameplay screenshot' },
 ];
@@ -27,7 +31,9 @@ export default function MarblincoPage() {
       <p className='uppercase tracking-widest text-sm text-dark/60 dark:text-light/60 mb-2'>
         iPhone — free on the App Store
       </p>
-      <h1 className='font-bold text-4xl sm:text-6xl mb-6'>Marblinco: Robot Run</h1>
+      <h1 className='font-bold text-4xl sm:text-6xl mb-6'>
+        Marblinco: Robot Run
+      </h1>
 
       <div className='max-w-3xl text-lg space-y-4'>
         <p>
@@ -63,16 +69,35 @@ export default function MarblincoPage() {
 
       <div className='mt-12 grid grid-cols-3 gap-3 sm:gap-6'>
         {shots.map(s => (
-          <div key={s.src} className='relative aspect-[1320/2868] rounded-2xl overflow-hidden bg-[#1a1530]'>
-            <Image src={s.src} alt={s.alt} fill sizes='33vw' className='object-cover' />
+          <div
+            key={s.src}
+            className='relative aspect-[1320/2868] rounded-2xl overflow-hidden bg-[#1a1530]'
+          >
+            <Image
+              src={s.src}
+              alt={s.alt}
+              fill
+              sizes='33vw'
+              className='object-cover'
+            />
           </div>
         ))}
       </div>
 
       <p className='mt-12 text-dark/60 dark:text-light/60'>
-        <Link href='/marblinco/support' className='underline underline-offset-2'>Support</Link>
+        <Link
+          href='/marblinco/support'
+          className='underline underline-offset-2'
+        >
+          Support
+        </Link>
         {' · '}
-        <Link href='/marblinco/privacy' className='underline underline-offset-2'>Privacy</Link>
+        <Link
+          href='/marblinco/privacy'
+          className='underline underline-offset-2'
+        >
+          Privacy
+        </Link>
       </p>
     </article>
   );

@@ -28,7 +28,8 @@ const games: Game[] = [
     blurb:
       'A first-person co-op zombie shooter for up to four players. Jade Ventura goes live from a county jail cell in Ashford, Texas. Then the locks glitch open, and the end of the world ends up on her stream.',
     image: '/outbreak/cover.jpg',
-    imageAlt: 'The Ashford County Sheriff station at dusk, a police SUV parked out front',
+    imageAlt:
+      'The Ashford County Sheriff station at dusk, a police SUV parked out front',
     href: '/outbreak',
     cta: 'About the game',
   },
@@ -74,7 +75,8 @@ const other = [
   {
     name: 'OmniToolset',
     href: 'https://www.omnitoolset.com',
-    blurb: 'Free image, PDF and QR tools that run in your browser. Nothing gets uploaded.',
+    blurb:
+      'Free image, PDF and QR tools that run in your browser. Nothing gets uploaded.',
   },
   {
     name: 'OZ Solutions',
@@ -139,7 +141,10 @@ export default function Home(): JSX.Element {
       </section>
 
       {/* Games */}
-      <section id='games' className='w-full max-w-6xl px-5 sm:px-10 pb-20 scroll-mt-24'>
+      <section
+        id='games'
+        className='w-full max-w-6xl px-5 sm:px-10 pb-20 scroll-mt-24'
+      >
         <SectionLabel>Games</SectionLabel>
         <div className='mt-6 flex flex-col gap-6'>
           {games.map(game => (
@@ -207,7 +212,9 @@ export default function Home(): JSX.Element {
                 >
                   {c.name}
                 </a>
-                <p className='mt-1 text-dark/70 dark:text-light/70'>{c.blurb}</p>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>
+                  {c.blurb}
+                </p>
               </li>
             ))}
           </ul>
@@ -225,7 +232,9 @@ export default function Home(): JSX.Element {
                 >
                   {o.name}
                 </a>
-                <p className='mt-1 text-dark/70 dark:text-light/70'>{o.blurb}</p>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>
+                  {o.blurb}
+                </p>
               </li>
             ))}
           </ul>
@@ -242,8 +251,8 @@ export default function Home(): JSX.Element {
           <p className='mt-4 max-w-3xl text-base sm:text-lg opacity-80'>
             Code assistants, image-to-3D, local voice models. They let one
             person ship what used to take a team. The ideas, the taste, the
-            story and the final call on what ships are mine, and so is the
-            blame when something isn&apos;t good enough yet.
+            story and the final call on what ships are mine, and so is the blame
+            when something isn&apos;t good enough yet.
           </p>
         </div>
       </section>
@@ -253,17 +262,25 @@ export default function Home(): JSX.Element {
         <section className='w-full max-w-6xl px-5 sm:px-10 pb-8'>
           <div className='flex items-baseline justify-between'>
             <SectionLabel>Writing</SectionLabel>
-            <Link href='/blogs' className='text-sm font-semibold underline underline-offset-4'>
+            <Link
+              href='/blogs'
+              className='text-sm font-semibold underline underline-offset-4'
+            >
               All posts
             </Link>
           </div>
           <ul className='mt-6 divide-y divide-dark/10 dark:divide-light/10'>
             {posts.map(post => (
               <li key={post.slug} className='py-4'>
-                <Link href={post.url} className='text-xl font-bold hover:underline underline-offset-4'>
+                <Link
+                  href={post.url}
+                  className='text-xl font-bold hover:underline underline-offset-4'
+                >
                   {post.title}
                 </Link>
-                <p className='mt-1 text-dark/70 dark:text-light/70'>{post.description}</p>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>
+                  {post.description}
+                </p>
               </li>
             ))}
           </ul>

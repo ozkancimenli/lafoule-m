@@ -27,8 +27,8 @@ const AboutCoverSection = () => {
         </p>
         <p className='font-medium mt-4 text-base'>
           I work mostly alone and I use AI tools heavily: code assistants,
-          image-to-3D, local voice models. That&apos;s how one person can ship
-          a game, run its YouTube channel and still sleep sometimes. The ideas,
+          image-to-3D, local voice models. That&apos;s how one person can ship a
+          game, run its YouTube channel and still sleep sometimes. The ideas,
           the taste and the final call on what goes out are mine.
         </p>
       </div>
