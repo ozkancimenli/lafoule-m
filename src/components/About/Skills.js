@@ -1,4 +1,7 @@
 const SkillList = [
+  'Unity & C#',
+  'Blender',
+  'App Store Connect',
   'Next.js',
   'React.js',
   'TypeScript',

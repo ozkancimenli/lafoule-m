@@ -1,9 +1,9 @@
 const siteMetadata = {
-  title: 'Ozkan Cimenli | Founder, Builder & AI Systems Operator',
+  title: 'Ozkan Cimenli | Games for iPhone and Mac',
   author: 'Ozkan Cimenli',
   headerTitle: 'Ozkan Cimenli',
   description:
-    'Ozkan Cimenli builds and operates software, automation, and product-presentation businesses including OZ Solutions, CatalogOG, and OmniToolset. Explore the ventures, systems, and writing behind the work.',
+    'Ozkan Cimenli makes games for iPhone and Mac: Outbreak, a co-op zombie shooter, and Marblinco: Robot Run. Plus the YouTube channels and small tools he runs.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.ozkancimenli.com',
@@ -16,11 +16,11 @@ const siteMetadata = {
   locale: 'en-US',
   keywords: [
     'Ozkan Cimenli',
-    'Founder',
-    'Software Builder',
-    'AI Systems',
-    'Automation',
-    'Productized Services',
+    'Indie game developer',
+    'iPhone games',
+    'Mac games',
+    'Outbreak',
+    'Marblinco',
     'OZ Solutions',
     'CatalogOG',
     'OmniToolset',
@@ -35,16 +35,16 @@ const siteMetadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://ozkancimenli.com',
-    title: 'Ozkan Cimenli | Founder, Builder & AI Systems Operator',
+    title: 'Ozkan Cimenli | Games for iPhone and Mac',
     description:
-      'Software, automation, and product ventures built by Ozkan Cimenli, plus the operating systems and writing behind them.',
+      'Games for iPhone and Mac by Ozkan Cimenli: Outbreak and Marblinco: Robot Run.',
     siteName: 'Ozkan Cimenli',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ozkan Cimenli | Founder, Builder & AI Systems Operator',
+    title: 'Ozkan Cimenli | Games for iPhone and Mac',
     description:
-      'Building software, automation, and product ventures while documenting the systems behind them.',
+      'Games for iPhone and Mac by Ozkan Cimenli: Outbreak and Marblinco: Robot Run.',
     creator: '@cimenliozkan1',
   },
 };

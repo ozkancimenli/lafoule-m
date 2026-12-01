@@ -1,136 +1,274 @@
-import HomeCoverSection from '../components/Home/HomeCoverSection';
-import RecentPosts from '../components/Home/RecentPosts';
+import Image from 'next/image';
+import Link from 'next/link';
 import { getAllBlogs, BlogPost } from '../lib/blog';
 
-const ventures = [
+// Home page, rewritten 2026-12-01: games first, plain first-person copy, no template posts.
+
+const MARBLINCO_APP_STORE =
+  'https://apps.apple.com/us/app/marblinco-robot-run/id6838980223';
+
+type Game = {
+  name: string;
+  status: string;
+  live: boolean;
+  blurb: string;
+  image: string;
+  imageAlt: string;
+  portrait?: boolean;
+  href: string;
+  cta: string;
+  external?: boolean;
+};
+
+const games: Game[] = [
+  {
+    name: 'Outbreak',
+    status: 'In development · Kickstarter soon',
+    live: false,
+    blurb:
+      'A first-person co-op zombie shooter for up to four players. Jade Ventura goes live from a county jail cell in Ashford, Texas. Then the locks glitch open, and the end of the world ends up on her stream.',
+    image: '/outbreak/cover.jpg',
+    imageAlt: 'The Ashford County Sheriff station at dusk, a police SUV parked out front',
+    href: '/outbreak',
+    cta: 'About the game',
+  },
+  {
+    name: 'Marblinco: Robot Run',
+    status: 'Out now on the App Store',
+    live: true,
+    blurb:
+      'He was built to wash dishes for the rest of his life. He ran instead. An endless runner through a neon city, starring a robot with opinions and his own YouTube vlog.',
+    image: '/marblinco/shots/1.jpg',
+    imageAlt: 'Marblinco the robot running down a neon city street',
+    portrait: true,
+    href: '/marblinco',
+    cta: 'See the game',
+  },
+  {
+    name: 'Andre: Dimension Shift',
+    status: 'Off the store while I rebuild it',
+    live: false,
+    blurb:
+      'An action adventure about a hitman and a city that turns to ink. I pulled it from the App Store to give it the update it deserves. Leave your email and you get it the day it comes back.',
+    image: '/andre/fight1.jpg',
+    imageAlt: 'Andre blocking an ink monster with his shield',
+    href: '/andre',
+    cta: 'Join the waitlist',
+  },
+];
+
+const channels = [
+  {
+    name: '@Marblinco',
+    href: 'https://www.youtube.com/@Marblinco',
+    blurb: 'The robot from the game, vlogging his new life as a free robot.',
+  },
+  {
+    name: '@ozkaninthehouse',
+    href: 'https://www.youtube.com/@ozkaninthehouse',
+    blurb: 'Optical-illusion Shorts I build in Blender, one scene at a time.',
+  },
+];
+
+const other = [
+  {
+    name: 'OmniToolset',
+    href: 'https://www.omnitoolset.com',
+    blurb: 'Free image, PDF and QR tools that run in your browser. Nothing gets uploaded.',
+  },
   {
     name: 'OZ Solutions',
     href: 'https://ozsolutionsusa.com',
-    label: 'Productized growth systems',
-    description:
-      'Fixed-scope software, conversion, marketplace, and automation sprints built around visible business bottlenecks.',
+    blurb: 'Fixed-price software and automation work for small businesses.',
   },
   {
     name: 'CatalogOG',
     href: 'https://catalogog.com',
-    label: 'Product presentation',
-    description:
-      'Branded catalog and product-visual systems designed to give product lines one consistent visual language.',
-  },
-  {
-    name: 'Optical Illusion Shorts',
-    href: 'https://www.youtube.com/@ozkaninthehouse',
-    label: 'YouTube channel',
-    description:
-      'Forced-perspective and anamorphic illusions built procedurally in Blender and narrated by a local voice model.',
-  },
-  {
-    name: 'OmniToolset',
-    href: 'https://www.omnitoolset.com',
-    label: 'Free online tools',
-    description:
-      'Free image, PDF, QR and developer tools that run entirely in the browser — no uploads, no sign-up.',
+    blurb: 'Product visuals for online catalogs.',
   },
 ];
 
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className='text-xs sm:text-sm uppercase tracking-[0.2em] text-dark/50 dark:text-light/50 font-semibold'>
+      {children}
+    </p>
+  );
+}
+
 export default function Home(): JSX.Element {
-  const blogs: BlogPost[] = getAllBlogs();
+  const posts: BlogPost[] = getAllBlogs()
+    .filter(post => post.isPublished)
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    )
+    .slice(0, 3);
 
   return (
-    <main className='flex flex-col items-center justify-center'>
-      <section className='w-full px-5 sm:px-10 pt-6 sm:pt-10 pb-12'>
-        <div className='mx-auto max-w-7xl rounded-3xl border border-solid border-dark/10 dark:border-light/10 bg-light dark:bg-dark p-6 sm:p-10 lg:p-14'>
-          <p className='text-sm sm:text-base uppercase tracking-[0.22em] text-accent dark:text-accentDark font-semibold'>
-            Founder · Builder · Operator
-          </p>
+    <main className='w-full flex flex-col items-center text-dark dark:text-light'>
+      {/* Intro */}
+      <section className='w-full max-w-6xl px-5 sm:px-10 pt-24 sm:pt-32 pb-16'>
+        <SectionLabel>Ozkan Cimenli · Dallas, Texas</SectionLabel>
+        <h1 className='mt-5 font-bold text-5xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tight'>
+          I make games
+          <br />
+          for iPhone and Mac.
+        </h1>
+        <p className='mt-8 max-w-2xl text-lg sm:text-xl text-dark/70 dark:text-light/70'>
+          Mostly alone, on one Mac Studio. Right now that means a zombie co-op
+          shooter, a robot who quit his job, and the YouTube channels that keep
+          them going.
+        </p>
+        <div className='mt-10 flex flex-wrap gap-3'>
+          <Link
+            href='/outbreak'
+            className='rounded-full bg-dark dark:bg-light px-6 py-3 text-light dark:text-dark font-semibold transition-transform hover:-translate-y-0.5'
+          >
+            Outbreak
+          </Link>
+          <a
+            href={MARBLINCO_APP_STORE}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='rounded-full border border-solid border-dark/20 dark:border-light/20 px-6 py-3 font-semibold transition-colors hover:bg-dark/5 dark:hover:bg-light/10'
+          >
+            Get Marblinco on the App Store
+          </a>
+        </div>
+      </section>
 
-          <div className='mt-5 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end'>
-            <div>
-              <h1 className='font-bold text-4xl sm:text-5xl lg:text-7xl leading-[1.02] text-dark dark:text-light'>
-                I build systems that turn ideas into shipped products and
-                revenue workflows.
-              </h1>
-              <p className='mt-6 max-w-3xl text-base sm:text-lg lg:text-xl text-dark/75 dark:text-light/75'>
-                I am building a small portfolio of software, automation, and
-                product-presentation businesses while documenting the
-                engineering, operating systems, and lessons behind them.
-              </p>
-
-              <div className='mt-8 flex flex-wrap gap-3'>
-                <a
-                  href='https://ozsolutionsusa.com'
-                  className='rounded-full bg-dark dark:bg-light px-6 py-3 text-light dark:text-dark font-semibold transition-transform hover:-translate-y-0.5'
-                >
-                  Explore OZ Solutions
-                </a>
-                <a
-                  href='https://github.com/ozkancimenli'
-                  className='rounded-full border border-solid border-dark/20 dark:border-light/20 px-6 py-3 text-dark dark:text-light font-semibold transition-colors hover:bg-dark/5 dark:hover:bg-light/10'
-                >
-                  GitHub
-                </a>
-                <a
-                  href='/contact'
-                  className='rounded-full border border-solid border-dark/20 dark:border-light/20 px-6 py-3 text-dark dark:text-light font-semibold transition-colors hover:bg-dark/5 dark:hover:bg-light/10'
-                >
-                  Contact
-                </a>
-              </div>
-            </div>
-
-            <div className='rounded-2xl bg-dark text-light dark:bg-light dark:text-dark p-6 sm:p-8'>
-              <p className='text-xs uppercase tracking-[0.2em] opacity-60'>
-                Operating principle
-              </p>
-              <p className='mt-4 text-2xl sm:text-3xl font-bold leading-tight'>
-                Build. Attack the work. Rebuild. Ship only what survives.
-              </p>
-              <p className='mt-4 text-sm sm:text-base opacity-75'>
-                My current systems use independent evidence, skeptic, red-team,
-                and commercial reviews before important work is treated as
-                finished.
-              </p>
-            </div>
-          </div>
-
-          <div className='mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4'>
-            {ventures.map(venture => (
-              <a
-                key={venture.name}
-                href={venture.href}
-                className='group rounded-2xl border border-solid border-dark/10 dark:border-light/10 p-5 sm:p-6 transition-transform hover:-translate-y-1'
+      {/* Games */}
+      <section id='games' className='w-full max-w-6xl px-5 sm:px-10 pb-20 scroll-mt-24'>
+        <SectionLabel>Games</SectionLabel>
+        <div className='mt-6 flex flex-col gap-6'>
+          {games.map(game => (
+            <article
+              key={game.name}
+              className='grid gap-0 md:grid-cols-[1.4fr_1fr] rounded-3xl overflow-hidden border border-solid border-dark/10 dark:border-light/10 bg-light dark:bg-dark'
+            >
+              <div
+                className={
+                  'relative w-full min-h-[240px] sm:min-h-[320px] ' +
+                  (game.portrait ? 'bg-[#1a1530]' : '')
+                }
               >
-                <p className='text-xs uppercase tracking-[0.18em] text-accent dark:text-accentDark'>
-                  {venture.label}
-                </p>
-                <h2 className='mt-2 text-2xl font-bold text-dark dark:text-light'>
-                  {venture.name}
-                </h2>
-                <p className='mt-3 text-sm sm:text-base text-dark/70 dark:text-light/70'>
-                  {venture.description}
-                </p>
-                <span className='mt-5 inline-block font-semibold text-dark dark:text-light'>
-                  Visit{' '}
-                  <span className='transition-transform inline-block group-hover:translate-x-1'>
-                    →
+                <Image
+                  src={game.image}
+                  alt={game.imageAlt}
+                  fill
+                  sizes='(max-width: 768px) 100vw, 60vw'
+                  className={game.portrait ? 'object-contain' : 'object-cover'}
+                />
+              </div>
+              <div className='p-6 sm:p-10 flex flex-col justify-center'>
+                <p className='text-sm font-semibold flex items-center gap-2'>
+                  <span
+                    className={
+                      'inline-block w-2 h-2 rounded-full ' +
+                      (game.live ? 'bg-emerald-500' : 'bg-amber-500')
+                    }
+                    aria-hidden='true'
+                  />
+                  <span className='text-dark/70 dark:text-light/70'>
+                    {game.status}
                   </span>
-                </span>
-              </a>
-            ))}
-          </div>
+                </p>
+                <h2 className='mt-3 text-3xl sm:text-4xl font-bold leading-tight'>
+                  {game.name}
+                </h2>
+                <p className='mt-4 text-base sm:text-lg text-dark/70 dark:text-light/70'>
+                  {game.blurb}
+                </p>
+                <Link
+                  href={game.href}
+                  className='mt-6 font-semibold underline underline-offset-4 decoration-2 hover:decoration-accent dark:hover:decoration-accentDark self-start'
+                >
+                  {game.cta} →
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className='w-full'>
-        <div className='px-5 sm:px-10 mb-5'>
-          <p className='text-sm uppercase tracking-[0.2em] text-dark/60 dark:text-light/60'>
-            Latest writing
+      {/* Channels + other work */}
+      <section className='w-full max-w-6xl px-5 sm:px-10 pb-20 grid gap-12 md:grid-cols-2'>
+        <div>
+          <SectionLabel>On YouTube</SectionLabel>
+          <ul className='mt-6 divide-y divide-dark/10 dark:divide-light/10'>
+            {channels.map(c => (
+              <li key={c.name} className='py-4'>
+                <a
+                  href={c.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-xl font-bold hover:underline underline-offset-4'
+                >
+                  {c.name}
+                </a>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>{c.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <SectionLabel>Other things I run</SectionLabel>
+          <ul className='mt-6 divide-y divide-dark/10 dark:divide-light/10'>
+            {other.map(o => (
+              <li key={o.name} className='py-4'>
+                <a
+                  href={o.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-xl font-bold hover:underline underline-offset-4'
+                >
+                  {o.name}
+                </a>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>{o.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How I work */}
+      <section className='w-full max-w-6xl px-5 sm:px-10 pb-20'>
+        <div className='rounded-3xl bg-dark text-light dark:bg-light dark:text-dark p-8 sm:p-12'>
+          <SectionLabel>How I work</SectionLabel>
+          <p className='mt-5 text-2xl sm:text-3xl font-bold leading-snug max-w-3xl'>
+            I use AI tools every day, and I say so.
+          </p>
+          <p className='mt-4 max-w-3xl text-base sm:text-lg opacity-80'>
+            Code assistants, image-to-3D, local voice models. They let one
+            person ship what used to take a team. The ideas, the taste, the
+            story and the final call on what ships are mine, and so is the
+            blame when something isn&apos;t good enough yet.
           </p>
         </div>
-        <HomeCoverSection blogs={blogs} />
       </section>
 
-      <RecentPosts blogs={blogs} />
+      {/* Writing */}
+      {posts.length > 0 && (
+        <section className='w-full max-w-6xl px-5 sm:px-10 pb-8'>
+          <div className='flex items-baseline justify-between'>
+            <SectionLabel>Writing</SectionLabel>
+            <Link href='/blogs' className='text-sm font-semibold underline underline-offset-4'>
+              All posts
+            </Link>
+          </div>
+          <ul className='mt-6 divide-y divide-dark/10 dark:divide-light/10'>
+            {posts.map(post => (
+              <li key={post.slug} className='py-4'>
+                <Link href={post.url} className='text-xl font-bold hover:underline underline-offset-4'>
+                  {post.title}
+                </Link>
+                <p className='mt-1 text-dark/70 dark:text-light/70'>{post.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

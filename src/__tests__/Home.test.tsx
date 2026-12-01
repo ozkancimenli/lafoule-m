@@ -27,63 +27,36 @@ jest.mock('../lib/blog', () => ({
   ]),
 }));
 
-// Mock components
-jest.mock('../components/Home/HomeCoverSection', () => {
-  return function MockHomeCoverSection({ blogs }: { blogs: any[] }) {
-    return (
-      <div data-testid='home-cover-section'>
-        Home Cover Section - {blogs.length} blogs
-      </div>
-    );
-  };
-});
-
-jest.mock('../components/Home/FeaturedPosts', () => {
-  return function MockFeaturedPosts({ blogs }: { blogs: any[] }) {
-    return (
-      <div data-testid='featured-posts'>
-        Featured Posts - {blogs.length} blogs
-      </div>
-    );
-  };
-});
-
-jest.mock('../components/Home/RecentPosts', () => {
-  return function MockRecentPosts({ blogs }: { blogs: any[] }) {
-    return (
-      <div data-testid='recent-posts'>Recent Posts - {blogs.length} blogs</div>
-    );
-  };
-});
+jest.mock('next/image', () => ({
+  __esModule: true,
+  default: (props: any) => {
+    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+    return <img src={props.src} alt={props.alt} />;
+  },
+}));
 
 describe('Home Page', () => {
-  it('renders without crashing', () => {
+  it('leads with the games', () => {
     render(<Home />);
-
-    expect(screen.getByTestId('home-cover-section')).toBeInTheDocument();
-    expect(screen.getByTestId('featured-posts')).toBeInTheDocument();
-    expect(screen.getByTestId('recent-posts')).toBeInTheDocument();
-  });
-
-  it('passes blogs data to components', () => {
-    render(<Home />);
-
     expect(
-      screen.getByText('Home Cover Section - 1 blogs')
+      screen.getByRole('heading', { level: 1, name: /I make games/i })
     ).toBeInTheDocument();
-    expect(screen.getByText('Featured Posts - 1 blogs')).toBeInTheDocument();
-    expect(screen.getByText('Recent Posts - 1 blogs')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Outbreak' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Marblinco: Robot Run' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Andre: Dimension Shift' })
+    ).toBeInTheDocument();
   });
 
-  it('has correct main element structure', () => {
+  it('lists published writing', () => {
     render(<Home />);
+    expect(screen.getByText('Test Blog Post')).toBeInTheDocument();
+  });
 
-    const main = screen.getByRole('main');
-    expect(main).toHaveClass(
-      'flex',
-      'flex-col',
-      'items-center',
-      'justify-center'
-    );
+  it('renders a main element', () => {
+    render(<Home />);
+    expect(screen.getByRole('main')).toBeInTheDocument();
   });
 });

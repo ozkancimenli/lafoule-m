@@ -1,14 +1,12 @@
 import InsightRoll from '../../components/About/InsightRoll';
 
 const insights = [
-  'Founder & builder',
-  'Software Engineering Graduate 🎓',
-  'Next.js, React & Python',
-  'Local AI production systems',
-  'Procedural 3D with Blender',
-  'Free tools at OmniToolset',
-  'Daily illusion Shorts on YouTube',
-  'Ship, measure, rebuild',
+  'Games for iPhone and Mac',
+  'Outbreak: co-op zombie shooter',
+  'Marblinco: Robot Run',
+  'Unity and Blender',
+  'Software engineering graduate',
+  'Dallas, Texas',
 ];
 
 export default function AboutLayout({ children }) {

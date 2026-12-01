@@ -17,22 +17,19 @@ const AboutCoverSection = () => {
 
       <div className='w-full md:w-1/2 flex flex-col text-left items-start justify-center px-5 xs:p-10 pb-10 lg:px-16'>
         <h1 className='font-bold text-4xl xs:text-5xl sxl:text-6xl text-center lg:text-left'>
-          I build things, then run them.
+          I make games, and the videos that sell them.
         </h1>
         <p className='font-medium mt-4 text-base'>
-          I&apos;m Ozkan Cimenli, a software engineer turned builder. I design
-          products and the systems that keep them running: OmniToolset, a set of
-          free tools that work entirely in the browser; a YouTube channel of
-          optical illusions generated in Blender and narrated by local AI; and
-          the private production system on a single Mac Studio that ties it all
-          together.
+          I&apos;m Ozkan Cimenli. I studied software engineering, spent years
+          building web apps, and now I make games for iPhone and Mac from
+          Dallas. Marblinco: Robot Run is out on the App Store. Outbreak, a
+          co-op zombie shooter, is what I&apos;m building now.
         </p>
         <p className='font-medium mt-4 text-base'>
-          My background is full-stack web development — Next.js, React and
-          Python — and I still write most of the code myself. I care about
-          things that work without me in the loop: fast, private tools,
-          repeatable pipelines and honest numbers. This site is where I document
-          what I build and what I learn along the way.
+          I work mostly alone and I use AI tools heavily: code assistants,
+          image-to-3D, local voice models. That&apos;s how one person can ship
+          a game, run its YouTube channel and still sleep sometimes. The ideas,
+          the taste and the final call on what goes out are mine.
         </p>
       </div>
     </section>

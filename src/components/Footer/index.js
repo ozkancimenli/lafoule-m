@@ -68,10 +68,10 @@ const Footer = () => {
   return (
     <footer className='mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark'>
       <h3 className='mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4'>
-        Interesting Stories | Updates | Guides
+        New games, first
       </h3>
       <p className='mt-5 px-4 text-center w-full sm:w-3/5 font-light dark:font-medium text-sm sm:text-base'>
-        Subscribe to get new projects, build notes and updates by email.
+        One email when a game launches or a Kickstarter opens. Nothing else.
       </p>
 
       <form
