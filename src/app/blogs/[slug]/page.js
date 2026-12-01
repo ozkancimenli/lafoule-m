@@ -9,6 +9,8 @@ import { getBlogBySlug } from '../../../lib/blog';
 import { slug as slugify } from 'github-slugger';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { remark } from 'remark';
+import remarkHtml from 'remark-html';
 
 export async function generateStaticParams() {
   // This will be implemented later if needed
@@ -93,6 +95,17 @@ export default async function BlogPage({ params }) {
   // Update blog object with TOC
   blog.toc = headings;
 
+  // Markdown to HTML on the server. JSX <Image> tags in posts become plain <img>.
+  const processed = await remark()
+    .use(remarkHtml, { sanitize: false })
+    .process(blog.content.replace(/<Image\b/g, '<img'));
+  const html = processed
+    .toString()
+    .replace(/<h([1-6])>(.*?)<\/h\1>/g, (match, level, inner) => {
+      const id = slugify(inner.replace(/<[^>]*>/g, ''));
+      return `<h${level} id="${id}">${inner}</h${level}>`;
+    });
+
   const publishedAt = new Date(blog.publishedAt).toISOString();
   const modifiedAt = new Date(blog.updatedAt || blog.publishedAt).toISOString();
 
@@ -174,7 +187,7 @@ export default async function BlogPage({ params }) {
               </ul>
             </details>
           </div>
-          <RenderMdx blog={blog} />
+          <RenderMdx html={html} />
         </div>
 
         {/* Comments Section */}
