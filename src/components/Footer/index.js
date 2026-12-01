@@ -66,11 +66,11 @@ const Footer = () => {
   };
 
   return (
-    <footer className='mt-16 rounded-2xl bg-dark dark:bg-accentDark/90 m-2 sm:m-10 flex flex-col items-center text-light dark:text-dark'>
-      <h3 className='mt-16 font-medium dark:font-bold text-center capitalize text-2xl sm:text-3xl lg:text-4xl px-4'>
+    <footer className='mt-16 rounded-2xl bg-dark dark:bg-[#262626] m-2 sm:m-10 flex flex-col items-center text-light'>
+      <h3 className='mt-16 font-bold text-center text-2xl sm:text-3xl lg:text-4xl px-4'>
         New games, first
       </h3>
-      <p className='mt-5 px-4 text-center w-full sm:w-3/5 font-light dark:font-medium text-sm sm:text-base'>
+      <p className='mt-5 px-4 text-center w-full sm:w-3/5 font-light text-sm sm:text-base'>
         One email when a game launches or a Kickstarter opens. Nothing else.
       </p>
 
@@ -142,16 +142,16 @@ const Footer = () => {
           target='_blank'
           rel='noopener noreferrer'
         >
-          <GithubIcon className='fill-light dark:fill-dark  hover:scale-125 transition-all ease duration-200' />
+          <GithubIcon className='fill-light hover:scale-125 transition-all ease duration-200' />
         </a>
       </div>
 
-      <div className='w-full  mt-16 md:mt-24 relative font-medium border-t border-solid border-light py-6 px-8 flex  flex-col md:flex-row items-center justify-between'>
+      <div className='w-full  mt-16 md:mt-24 relative font-medium border-t border-solid border-light/20 py-6 px-8 flex  flex-col md:flex-row items-center justify-between'>
         <span className='text-center'>
-          &copy;{new Date().getFullYear()} ozkancimenli. All rights reserved.
+          &copy;{new Date().getFullYear()} Ozkan Cimenli
         </span>
         <div className='text-center'>
-          Made with &hearts; by ozkancimenli
+          Made in Dallas, Texas
           <a
             href='/admin'
             className='ml-2 text-xs opacity-0 hover:opacity-100 transition-opacity'

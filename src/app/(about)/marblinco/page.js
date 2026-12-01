@@ -5,7 +5,7 @@ const APP_STORE =
   'https://apps.apple.com/us/app/marblinco-robot-run/id6838980223';
 
 export const metadata = {
-  title: 'Marblinco: Robot Run — free on the App Store',
+  title: 'Marblinco: Robot Run | Free on the App Store',
   alternates: { canonical: '/marblinco' },
   description:
     'He was built to wash dishes for the rest of his life. He ran instead. An endless runner through a neon city, free on iPhone.',
@@ -29,7 +29,7 @@ export default function MarblincoPage() {
   return (
     <article className='w-full px-5 xs:px-10 md:px-24 py-12 text-dark dark:text-light max-w-5xl'>
       <p className='uppercase tracking-widest text-sm text-dark/60 dark:text-light/60 mb-2'>
-        iPhone — free on the App Store
+        iPhone · Free on the App Store
       </p>
       <h1 className='font-bold text-4xl sm:text-6xl mb-6'>
         Marblinco: Robot Run

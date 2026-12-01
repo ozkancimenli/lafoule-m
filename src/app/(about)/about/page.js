@@ -5,7 +5,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'About',
   description:
-    'About Ozkan Cimenli — a builder who designs and runs software, automation and AI production systems.',
+    'Ozkan Cimenli makes games for iPhone and Mac from Dallas, Texas.',
   alternates: { canonical: '/about' },
 };
 

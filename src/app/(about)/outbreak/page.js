@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Outbreak — co-op zombie shooter for iPhone and Mac',
+  title: 'Outbreak | Co-op zombie shooter for iPhone and Mac',
   alternates: { canonical: '/outbreak' },
   description:
     'A first-person co-op zombie shooter for up to four players. Jade Ventura goes live from a county jail cell in Ashford, Texas, and the end of the world ends up on her stream.',
@@ -48,7 +48,7 @@ export default function OutbreakPage() {
       </div>
 
       <p className='uppercase tracking-widest text-sm text-dark/60 dark:text-light/60 mb-2'>
-        iPhone · Mac — in development
+        iPhone · Mac · In development
       </p>
       <h1 className='font-bold text-4xl sm:text-6xl mb-6'>Outbreak</h1>
 

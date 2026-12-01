@@ -2,12 +2,12 @@ import Image from 'next/image';
 import AndreWaitlist from '../../../components/Andre/AndreWaitlist';
 
 export const metadata = {
-  title: 'Andre: Dimension Shift — Coming back soon',
+  title: 'Andre: Dimension Shift | Coming back soon',
   alternates: { canonical: '/andre' },
   description:
-    'A story-driven action adventure for iPhone, iPad and Mac. Andre is getting a big update — join the waitlist and get it the day it returns.',
+    'A story-driven action adventure for iPhone, iPad and Mac. Andre is getting a big update. Join the waitlist and get it the day it returns.',
   openGraph: {
-    title: 'Andre: Dimension Shift — Coming back soon',
+    title: 'Andre: Dimension Shift | Coming back soon',
     description:
       'Ink monsters, a shield-bearing mid-boss and a boss waiting in the Ink Cistern. Join the waitlist.',
     images: ['/andre/hero.jpg'],
@@ -44,7 +44,7 @@ export default function AndrePage() {
       </div>
 
       <p className='uppercase tracking-widest text-sm text-dark/60 dark:text-light/60 mb-2'>
-        iPhone · iPad · Mac — coming back soon
+        iPhone · iPad · Mac · Coming back soon
       </p>
       <h1 className='font-bold text-4xl sm:text-5xl mb-4'>
         Andre: Dimension Shift
@@ -63,15 +63,15 @@ export default function AndrePage() {
       <h2 className='font-semibold text-2xl mb-4'>What&apos;s in the update</h2>
       <ul className='list-disc pl-6 space-y-2 mb-10 max-w-3xl'>
         <li>
-          <strong>The Ink Cistern</strong> — a real boss room under the square.
+          <strong>The Ink Cistern</strong>: a real boss room under the square.
           Find the boss key, open the big door, go down.
         </li>
         <li>
-          <strong>The Periscopes</strong> — a predatory boss that combos, leaps
+          <strong>The Periscopes</strong>: a predatory boss that combos, leaps
           and charges. Parry it, bait it into the pillars, break its armor.
         </li>
         <li>
-          <strong>The Bulwark</strong> — a shield-bearing mid-boss that only
+          <strong>The Bulwark</strong>: a shield-bearing mid-boss that only
           opens up when it attacks.
         </li>
         <li>

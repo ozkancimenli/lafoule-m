@@ -51,8 +51,8 @@ const games: Game[] = [
     live: false,
     blurb:
       'An action adventure about a hitman and a city that turns to ink. I pulled it from the App Store to give it the update it deserves. Leave your email and you get it the day it comes back.',
-    image: '/andre/fight1.jpg',
-    imageAlt: 'Andre blocking an ink monster with his shield',
+    image: '/andre/hero.jpg',
+    imageAlt: 'Andre walking a night street in the old city',
     href: '/andre',
     cta: 'Join the waitlist',
   },
@@ -152,20 +152,34 @@ export default function Home(): JSX.Element {
               key={game.name}
               className='grid gap-0 md:grid-cols-[1.4fr_1fr] rounded-3xl overflow-hidden border border-solid border-dark/10 dark:border-light/10 bg-light dark:bg-dark'
             >
-              <div
-                className={
-                  'relative w-full min-h-[240px] sm:min-h-[320px] ' +
-                  (game.portrait ? 'bg-[#1a1530]' : '')
-                }
-              >
-                <Image
-                  src={game.image}
-                  alt={game.imageAlt}
-                  fill
-                  sizes='(max-width: 768px) 100vw, 60vw'
-                  className={game.portrait ? 'object-contain' : 'object-cover'}
-                />
-              </div>
+              {game.portrait ? (
+                <div className='grid grid-cols-3 gap-2 p-4 sm:p-6 bg-[#1a1530]'>
+                  {[1, 2, 3].map(n => (
+                    <div
+                      key={n}
+                      className='relative aspect-[1320/2868] rounded-xl overflow-hidden'
+                    >
+                      <Image
+                        src={`/marblinco/shots/${n}.jpg`}
+                        alt={n === 1 ? game.imageAlt : ''}
+                        fill
+                        sizes='(max-width: 768px) 33vw, 20vw'
+                        className='object-cover'
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className='relative w-full min-h-[240px] sm:min-h-[320px]'>
+                  <Image
+                    src={game.image}
+                    alt={game.imageAlt}
+                    fill
+                    sizes='(max-width: 768px) 100vw, 60vw'
+                    className='object-cover'
+                  />
+                </div>
+              )}
               <div className='p-6 sm:p-10 flex flex-col justify-center'>
                 <p className='text-sm font-semibold flex items-center gap-2'>
                   <span
