@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import React from 'react';
-import profileCharacter from '../../../public/character.png';
+import outbreakCover from '../../../public/outbreak/cover.jpg';
 
 const AboutCoverSection = () => {
   return (
     <section className='w-full md:h-[75vh] border-b-2 border-solid border-dark dark:border-light flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
-      <div className='w-full md:w-1/2 h-full border-r-2 border-solid border-dark dark:border-light flex justify-center'>
+      <div className='relative w-full md:w-1/2 h-64 md:h-full border-r-2 border-solid border-dark dark:border-light'>
         <Image
-          src={profileCharacter}
-          alt='ozkancimenli'
-          className='w-4/5 xs:w-3/4 md:w-full h-full object-contain object-center'
+          src={outbreakCover}
+          alt='The sheriff station in Outbreak, the game I am making now'
+          fill
+          className='object-cover object-center'
           priority
           sizes='(max-width: 768px) 100vw,(max-width: 1180px) 50vw, 50vw'
         />
