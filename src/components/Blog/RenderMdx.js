@@ -10,6 +10,8 @@ const RenderMdx = ({ html }) => {
     prose-blockquote:rounded-r-lg
     prose-li:marker:text-accent
     prose-img:rounded-xl
+    prose-code:before:content-none
+    prose-code:after:content-none
     dark:prose-invert
     dark:prose-blockquote:border-accentDark
     dark:prose-blockquote:bg-accentDark/10

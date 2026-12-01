@@ -159,8 +159,8 @@ export default async function BlogPage({ params }) {
               className='border-[1px] border-solid border-dark dark:border-light text-dark dark:text-light rounded-lg p-4 sticky top-6 max-h-[80vh] overflow-hidden overflow-y-auto'
               open
             >
-              <summary className='text-lg font-semibold capitalize cursor-pointer'>
-                Table Of Content
+              <summary className='text-lg font-semibold cursor-pointer'>
+                Contents
               </summary>
               <ul className='mt-4 font-in text-base'>
                 {headings.length > 0 ? (
