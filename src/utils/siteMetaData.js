@@ -8,7 +8,7 @@ const siteMetadata = {
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.ozkancimenli.com',
   siteLogo: '/logo.png',
-  socialBanner: '/social-banner.png', // should be in /public folder
+  socialBanner: '/social-banner.jpg', // should be in /public folder
   email: 'cimenliozkan1@gmail.com',
   github: 'https://github.com/ozkancimenli',
   twitter: '',
@@ -24,12 +24,10 @@ const siteMetadata = {
     'OZ Solutions',
     'CatalogOG',
     'OmniToolset',
-    'Full-Stack Developer',
-    'Next.js Developer',
-    'Python Developer',
-    'Portfolio',
-    'Blog',
-    'Software Development',
+    'Marblinco: Robot Run',
+    'Andre: Dimension Shift',
+    'Co-op zombie shooter',
+    'Unity',
   ],
   openGraph: {
     type: 'website',

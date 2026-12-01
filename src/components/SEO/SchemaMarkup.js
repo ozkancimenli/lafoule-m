@@ -25,12 +25,11 @@ const SchemaMarkup = ({
       return {
         ...baseSchema,
         '@type': 'Person',
-        jobTitle: 'Web Developer',
-        worksFor: {
-          '@type': 'Organization',
-          name: 'Freelance',
-        },
+        jobTitle: 'Game developer',
+        homeLocation: 'Dallas, Texas',
         sameAs: [
+          'https://www.youtube.com/@Marblinco',
+          'https://www.youtube.com/@ozkaninthehouse',
           'https://github.com/ozkancimenli',
           'https://linkedin.com/in/ozkancimenli',
         ],

@@ -1,17 +1,16 @@
 export default function manifest() {
   return {
-    name: 'Ozkan Cimenli - Full-Stack Developer',
+    name: 'Ozkan Cimenli',
     short_name: 'Ozkan Cimenli',
-    description:
-      'Portfolio of Ozkan Cimenli — a Full-Stack Developer specializing in JavaScript, React, Next.js, and Python.',
+    description: 'Games for iPhone and Mac by Ozkan Cimenli.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#000000',
+    background_color: '#1b1b1b',
+    theme_color: '#1b1b1b',
     orientation: 'portrait-primary',
     scope: '/',
     lang: 'en',
-    categories: ['portfolio', 'blog', 'developer'],
+    categories: ['games', 'entertainment'],
     icons: [
       {
         src: '/favicon-16x16.png',
@@ -34,20 +33,6 @@ export default function manifest() {
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable any',
-      },
-    ],
-    screenshots: [
-      {
-        src: '/screenshot-desktop.png',
-        sizes: '1280x720',
-        type: 'image/png',
-        form_factor: 'wide',
-      },
-      {
-        src: '/screenshot-mobile.png',
-        sizes: '390x844',
-        type: 'image/png',
-        form_factor: 'narrow',
       },
     ],
   };
