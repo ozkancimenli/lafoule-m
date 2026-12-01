@@ -1,5 +1,4 @@
 import AboutCoverSection from '../../../components/About/AboutCoverSection';
-import Skills from '../../../components/About/Skills';
 import Link from 'next/link';
 
 export const metadata = {
@@ -13,14 +12,22 @@ export default function About() {
   return (
     <>
       <AboutCoverSection />
-      <Skills />
-      <h2 className='mt-8 font-semibold text-lg md:text-2xl self-start mx-5 xs:mx-10 sm:mx-12 md:mx-16 lg:mx-20 text-dark dark:text-light dark:font-normal'>
-        Want to talk about a project or something I wrote? Reach out{' '}
-        <Link href='/contact' className='!underline underline-offset-2'>
-          here
-        </Link>{' '}
-        and let&apos;s make it happen.
-      </h2>
+      <section className='w-full max-w-6xl px-5 sm:px-10 py-12 text-dark dark:text-light'>
+        <p className='text-xs sm:text-sm uppercase tracking-[0.2em] text-dark/50 dark:text-light/50 font-semibold'>
+          What I make games with
+        </p>
+        <p className='mt-4 text-xl sm:text-2xl font-bold'>
+          Unity and C#, Blender, App Store Connect, and a Mac Studio that never
+          gets a day off.
+        </p>
+        <p className='mt-8 text-dark/70 dark:text-light/70'>
+          Press or Kickstarter questions?{' '}
+          <Link href='/contact' className='underline underline-offset-4'>
+            Email me
+          </Link>
+          .
+        </p>
+      </section>
     </>
   );
 }

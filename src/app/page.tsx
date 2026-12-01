@@ -123,20 +123,20 @@ export default function Home(): JSX.Element {
           them going.
         </p>
         <div className='mt-10 flex flex-wrap gap-3'>
-          <Link
-            href='/outbreak'
-            className='rounded-full bg-dark dark:bg-light px-6 py-3 text-light dark:text-dark font-semibold transition-transform hover:-translate-y-0.5'
-          >
-            Outbreak
-          </Link>
           <a
             href={MARBLINCO_APP_STORE}
             target='_blank'
             rel='noopener noreferrer'
+            className='rounded-full bg-dark dark:bg-light px-6 py-3 text-light dark:text-dark font-semibold transition-transform hover:-translate-y-0.5'
+          >
+            Play Marblinco, free on iPhone
+          </a>
+          <Link
+            href='/outbreak'
             className='rounded-full border border-solid border-dark/20 dark:border-light/20 px-6 py-3 font-semibold transition-colors hover:bg-dark/5 dark:hover:bg-light/10'
           >
-            Get Marblinco on the App Store
-          </a>
+            See Outbreak
+          </Link>
         </div>
       </section>
 
@@ -257,16 +257,15 @@ export default function Home(): JSX.Element {
 
       {/* How I work */}
       <section className='w-full max-w-6xl px-5 sm:px-10 pb-20'>
-        <div className='rounded-3xl bg-dark text-light dark:bg-light dark:text-dark p-8 sm:p-12'>
+        <div className='rounded-3xl border border-solid border-dark/10 dark:border-light/10 p-8 sm:p-12'>
           <SectionLabel>How I work</SectionLabel>
           <p className='mt-5 text-2xl sm:text-3xl font-bold leading-snug max-w-3xl'>
-            I use AI tools every day, and I say so.
+            One person, a lot of AI tools.
           </p>
-          <p className='mt-4 max-w-3xl text-base sm:text-lg opacity-80'>
-            Code assistants, image-to-3D, local voice models. They let one
-            person ship what used to take a team. The ideas, the taste, the
-            story and the final call on what ships are mine, and so is the blame
-            when something isn&apos;t good enough yet.
+          <p className='mt-4 max-w-3xl text-base sm:text-lg text-dark/70 dark:text-light/70'>
+            Code assistants, image-to-3D and local voice models do a lot of the
+            heavy lifting. The ideas, the story and the call on what ships are
+            mine.
           </p>
         </div>
       </section>

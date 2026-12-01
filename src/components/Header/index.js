@@ -75,9 +75,6 @@ const Header = () => {
         <Link href='/blogs' className='mx-2'>
           Writing
         </Link>
-        <Link href='/projects' className='mx-2'>
-          Projects
-        </Link>
         <Link href='/about' className='mx-2'>
           About
         </Link>
@@ -112,9 +109,6 @@ const Header = () => {
         </Link>
         <Link href='/blogs' className='mx-2'>
           Writing
-        </Link>
-        <Link href='/projects' className='mx-2'>
-          Projects
         </Link>
         <Link href='/about' className='mx-2'>
           About

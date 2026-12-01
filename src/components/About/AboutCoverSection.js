@@ -4,8 +4,8 @@ import outbreakCover from '../../../public/outbreak/cover.jpg';
 
 const AboutCoverSection = () => {
   return (
-    <section className='w-full md:h-[75vh] border-b-2 border-solid border-dark dark:border-light flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
-      <div className='relative w-full md:w-1/2 h-64 md:h-full border-r-2 border-solid border-dark dark:border-light'>
+    <section className='w-full md:h-[75vh] border-b border-solid border-dark/10 dark:border-light/10 flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
+      <div className='relative w-full md:w-1/2 h-64 md:h-full md:border-r border-solid border-dark/10 dark:border-light/10'>
         <Image
           src={outbreakCover}
           alt='The sheriff station in Outbreak, the game I am making now'

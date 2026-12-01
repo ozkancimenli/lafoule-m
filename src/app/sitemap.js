@@ -26,7 +26,13 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/projects`,
+      url: `${siteUrl}/outbreak`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/marblinco`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,

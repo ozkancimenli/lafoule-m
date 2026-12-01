@@ -1,25 +1,25 @@
-import ContactForm from '../../../components/Contact/ContactForm';
-import LottieAnimation from '../../../components/Contact/LottieAnimation';
 import siteMetadata from '../../../utils/siteMetaData';
 
 export const metadata = {
   title: 'Contact',
   alternates: { canonical: '/contact' },
-  description: `Contact me through the form available on this page or email me at ${siteMetadata.email}`,
+  description: `Email Ozkan Cimenli at ${siteMetadata.email}`,
 };
 
 export default function Contact() {
   return (
-    <section className='w-full h-auto md:h-[75vh] border-b-2 border-solid border-dark dark:border-light flex  flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
-      <div className='inline-block w-full sm:w-4/5 md:w-2/5 h-full md:border-r-2 border-solid border-dark dark:border-light'>
-        <LottieAnimation />
-      </div>
-      <div className='w-full  md:w-3/5 flex flex-col items-start justify-center px-5 xs:px-10 md:px-16 pb-8'>
-        <h1 className='font-bold capitalize  text-2xl xs:text-3xl sm:text-4xl'>
-          Let&apos;s Connect!
-        </h1>
-        <ContactForm />
-      </div>
+    <section className='w-full max-w-4xl px-5 sm:px-10 pt-24 sm:pt-32 pb-24 text-dark dark:text-light'>
+      <h1 className='font-bold text-4xl sm:text-6xl tracking-tight'>Contact</h1>
+      <p className='mt-6 text-lg sm:text-xl text-dark/70 dark:text-light/70 max-w-2xl'>
+        Press, Kickstarter questions, a bug in one of my games, or something
+        else. Email is the best way to reach me.
+      </p>
+      <a
+        href={`mailto:${siteMetadata.email}`}
+        className='mt-8 inline-block text-2xl sm:text-3xl font-bold underline underline-offset-4 break-all'
+      >
+        {siteMetadata.email}
+      </a>
     </section>
   );
 }
