@@ -140,9 +140,7 @@ const Footer = () => {
         <span className='text-center'>
           &copy;{new Date().getFullYear()} Ozkan Cimenli
         </span>
-        <div className='text-center'>
-          Made in Dallas, Texas
-        </div>
+        <div className='text-center'>Made in Dallas, Texas</div>
       </div>
     </footer>
   );

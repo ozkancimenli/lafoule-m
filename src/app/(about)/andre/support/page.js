@@ -11,10 +11,10 @@ export default function AndreSupport() {
         Andre: Dimension Shift — Support
       </h1>
       <p className='mb-4'>
-        Andre: Dimension Shift is a story-driven action adventure. It is off
-        the App Store while I build the next update. If you already have it,
-        it stays on your device and keeps working, and the answers below are
-        for that version. Want the update?{' '}
+        Andre: Dimension Shift is a story-driven action adventure. It is off the
+        App Store while I build the next update. If you already have it, it
+        stays on your device and keeps working, and the answers below are for
+        that version. Want the update?{' '}
         <a className='underline' href='/andre'>
           Join the waitlist
         </a>
@@ -34,7 +34,9 @@ export default function AndreSupport() {
         controllers are supported.
       </p>
       <p className='mb-6'>
-        <strong>Does the version you have show ads or sell in-app purchases?</strong>{' '}
+        <strong>
+          Does the version you have show ads or sell in-app purchases?
+        </strong>{' '}
         No.
       </p>
       <p className='mb-4'>
