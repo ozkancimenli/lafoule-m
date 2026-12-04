@@ -8,7 +8,7 @@ import siteMetadata from '../../../utils/siteMetaData';
 import { getBlogBySlug } from '../../../lib/blog';
 import { slug as slugify } from 'github-slugger';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { remark } from 'remark';
 import remarkHtml from 'remark-html';
 
@@ -25,6 +25,10 @@ export async function generateMetadata({ params }) {
     return {
       title: 'Blog Not Found',
     };
+  }
+
+  if (!blog.isPublished) {
+    return { robots: { index: false, follow: true } };
   }
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
@@ -71,6 +75,11 @@ export default async function BlogPage({ params }) {
 
   if (!blog) {
     notFound();
+  }
+
+  // Old template posts are unpublished: send them to the blog index for good.
+  if (!blog.isPublished) {
+    permanentRedirect('/blogs');
   }
 
   // Extract TOC from content

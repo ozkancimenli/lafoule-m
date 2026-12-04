@@ -1,21 +1,14 @@
 export const emailTemplates = {
   newsletter: {
-    subject: "Welcome to Ozkan's Newsletter! 🎉",
+    subject: "You're on the list: new games from Ozkan",
     template: data => `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2 style="color: #333; text-align: center;">Welcome to Ozkan's Newsletter!</h2>
-        <p>Thank you for subscribing to my personal newsletter! You'll now receive:</p>
-        <ul>
-          <li>Latest web development insights</li>
-          <li>Personal coding tips and tricks</li>
-          <li>Project updates and case studies</li>
-          <li>Technology trends and tutorials</li>
-        </ul>
-        <p>I'm excited to have you on board!</p>
-        <p>Best regards,<br>Ozkan Cimenli</p>
+        <h2 style="color: #333; text-align: center;">You're on the list</h2>
+        <p>Thanks for signing up. I make games for iPhone and Mac, and I'll email you only when one launches or a Kickstarter opens. Nothing else.</p>
+        <p>Ozkan</p>
         <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
         <p style="font-size: 12px; color: #666; text-align: center;">
-          You received this email because you subscribed to our newsletter.<br>
+          You got this because you signed up at ozkancimenli.com.<br>
           <a href="${data.unsubscribeUrl}" style="color: #666;">Unsubscribe</a> | 
           <a href="${data.websiteUrl}" style="color: #666;">Visit Website</a>
         </p>

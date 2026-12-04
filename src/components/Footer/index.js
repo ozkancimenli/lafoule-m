@@ -3,8 +3,6 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { GithubIcon, LinkedinIcon } from '../Icons';
 import siteMetadata from '../../utils/siteMetaData';
-import { supabase } from '../../utils/supabaseClient';
-import { sendNewsletterWelcomeEmail } from '../../utils/brevoEmail';
 import { trackNewsletterSignup } from '../../hooks/useAnalytics';
 
 const Footer = () => {
@@ -26,27 +24,19 @@ const Footer = () => {
       setFeedbackMessage('');
       setFeedbackVariant('neutral');
 
-      if (!supabase) {
-        throw new Error('Newsletter service is temporarily unavailable.');
-      }
+      // The server route saves the email and sends the welcome email,
+      // so the email key never has to be in the browser.
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: data.email }),
+      });
 
-      const { error } = await supabase
-        .from('newsletter_subscriptions')
-        .insert({ email: data.email });
-
-      if (error) {
-        if (error.code === '23505') {
-          throw new Error('Looks like you are already on the list!');
-        }
-        throw new Error("We couldn't save your email. Please try again.");
-      }
-
-      // Send welcome email
-      try {
-        await sendNewsletterWelcomeEmail(data.email);
-      } catch (emailError) {
-        console.error('Email sending error:', emailError);
-        // Don't fail the form if email fails
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          result.error || "We couldn't save your email. Please try again."
+        );
       }
 
       // Track newsletter signup
@@ -54,7 +44,7 @@ const Footer = () => {
 
       setFeedbackVariant('success');
       setFeedbackMessage(
-        "Welcome aboard! You'll start receiving updates soon."
+        "You're on the list. One email when a game launches or a Kickstarter opens."
       );
       reset();
     } catch (error) {
@@ -152,13 +142,6 @@ const Footer = () => {
         </span>
         <div className='text-center'>
           Made in Dallas, Texas
-          <a
-            href='/admin'
-            className='ml-2 text-xs opacity-0 hover:opacity-100 transition-opacity'
-            title='Admin Panel'
-          >
-            🔧
-          </a>
         </div>
       </div>
     </footer>

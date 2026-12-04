@@ -11,8 +11,14 @@ export default function AndreSupport() {
         Andre: Dimension Shift — Support
       </h1>
       <p className='mb-4'>
-        Andre: Dimension Shift is a story-driven action adventure for iPhone.
-        This release contains Island 1, &quot;The Block&quot;.
+        Andre: Dimension Shift is a story-driven action adventure. It is off
+        the App Store while I build the next update. If you already have it,
+        it stays on your device and keeps working, and the answers below are
+        for that version. Want the update?{' '}
+        <a className='underline' href='/andre'>
+          Join the waitlist
+        </a>
+        .
       </p>
       <h2 className='font-semibold text-xl mt-8 mb-3'>Common questions</h2>
       <p className='mb-2'>
@@ -28,7 +34,8 @@ export default function AndreSupport() {
         controllers are supported.
       </p>
       <p className='mb-6'>
-        <strong>Are there ads or in-app purchases?</strong> No.
+        <strong>Does the version you have show ads or sell in-app purchases?</strong>{' '}
+        No.
       </p>
       <p className='mb-4'>
         Found a bug or need help? Send a message through the{' '}

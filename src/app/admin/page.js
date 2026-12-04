@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Admin unavailable | Ozkan Cimenli',
+  title: 'Admin unavailable',
   robots: {
     index: false,
     follow: false,
