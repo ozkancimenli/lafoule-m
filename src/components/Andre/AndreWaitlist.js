@@ -86,8 +86,7 @@ const AndreWaitlist = () => {
         </p>
       )}
       <p className='text-xs text-dark/60 dark:text-light/60'>
-        One email when it launches. No spam, no sharing. Free to play — Chapter
-        1 costs nothing.
+        One email when it launches. No spam, no sharing.
       </p>
     </form>
   );
