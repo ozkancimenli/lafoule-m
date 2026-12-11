@@ -8,10 +8,11 @@ export const metadata = {
   title: 'Marblinco: Robot Run | Free on the App Store',
   alternates: { canonical: '/marblinco' },
   description:
-    'He was built to wash dishes for the rest of his life. He ran instead. An endless runner through a neon city, free on iPhone.',
+    '4,000 plates. Not one more. Escape a robot factory, hack cars, surf ROUTE VIP rides, dodge orbital lasers, and watch Marblinco try human life in his apartment. Free on iPhone.',
   openGraph: {
-    title: 'Marblinco: Robot Run',
-    description: 'The robot that quit his job. Free on the App Store.',
+    title: 'Marblinco: Robot Run — Out Now on iPhone',
+    description:
+      'He quit washing dishes, escaped a robot factory, and started a vlog. Free on the App Store.',
     images: ['/marblinco/shots/1.jpg'],
   },
 };
@@ -25,80 +26,131 @@ const shots = [
   { src: '/marblinco/shots/3.jpg', alt: 'Marblinco gameplay screenshot' },
 ];
 
+const features = [
+  {
+    tag: '01 · ESCAPE',
+    title: '3 Neon City Zones',
+    body: 'Sprint from Golden Hour Downtown through the Electric Neon District to the Coastal Twilight Harbor, with escalating laps and dynamic weather.',
+  },
+  {
+    tag: '02 · HACK',
+    title: 'Hack Cars & Fight Bosses',
+    body: 'Tap glowing traffic to hack cars out of your lane, dodge orbital laser sweeps, and take down rogue security drones.',
+  },
+  {
+    tag: '03 · PROGRESS',
+    title: 'iCloud Save & World Ranking',
+    body: 'Your coins, upgrades, and custom robot looks stay synced with Apple iCloud. Compete globally on Game Center leaderboards.',
+  },
+  {
+    tag: '04 · VLOG',
+    title: 'Weekly Street Codes',
+    body: 'Watch Marblinco figure out human life on YouTube (@Marblinco) and redeem weekly video Street Codes in Settings for free gems and hacks.',
+  },
+];
+
 export default function MarblincoPage() {
   return (
-    <article className='w-full px-5 xs:px-10 md:px-24 py-12 text-dark dark:text-light max-w-5xl'>
-      <p className='uppercase tracking-widest text-sm text-dark/60 dark:text-light/60 mb-2'>
-        iPhone · Free on the App Store
-      </p>
-      <h1 className='font-bold text-4xl sm:text-6xl mb-6'>
-        Marblinco: Robot Run
-      </h1>
+    <article className='w-full px-5 xs:px-10 md:px-20 py-10 max-w-6xl mx-auto'>
+      <section className='rounded-3xl bg-[#0B0F1E] text-[#F4F7FF] border border-[#2EE6FF]/25 p-7 sm:p-12 shadow-2xl relative overflow-hidden'>
+        <div className='inline-flex items-center gap-2 rounded-full border border-[#2EE6FF]/35 bg-[#12182D] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#2EE6FF] mb-6'>
+          <span className='inline-block w-2.5 h-2.5 rounded-full bg-[#E63946]' />
+          iPhone · Free on the App Store · Zeroline Studio
+        </div>
 
-      <div className='max-w-3xl text-lg space-y-4'>
-        <p>
-          Marblinco was being trained in a factory to wash dishes for the rest
-          of his life. Halfway through the first plate he decided that was
-          nonsense, and ran.
+        <h1 className='font-extrabold text-4xl sm:text-6xl tracking-tight leading-tight mb-4'>
+          Marblinco: <span className='text-[#FFCE28]'>Robot Run</span>
+        </h1>
+
+        <p className='text-xl sm:text-2xl font-semibold text-[#2EE6FF] mb-5'>
+          4,000 plates. Not one more.
         </p>
-        <p>
-          Now he&apos;s loose in a neon city, dodging traffic, jumping across
-          bus roofs and hacking cars. He also has a YouTube channel where he
-          vlogs his new life as a free robot.
-        </p>
-      </div>
 
-      <div className='mt-8 flex flex-wrap gap-3'>
-        <a
-          href={APP_STORE}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='rounded-full bg-dark dark:bg-light px-6 py-3 text-light dark:text-dark font-semibold'
-        >
-          Download on the App Store
-        </a>
-        <a
-          href='https://www.youtube.com/@Marblinco'
-          target='_blank'
-          rel='noopener noreferrer'
-          className='rounded-full border border-solid border-dark/20 dark:border-light/20 px-6 py-3 font-semibold'
-        >
-          Watch his vlog
-        </a>
-      </div>
+        <div className='max-w-3xl text-base sm:text-lg text-[#9BA8C7] space-y-4'>
+          <p>
+            Marblinco was built in a factory to wash dishes for the rest of his
+            life. Halfway through his shift he decided that was nonsense, broke
+            out, and hit the streets.
+          </p>
+          <p>
+            Now he&apos;s loose in a neon city — dodging traffic, surfing VIP
+            cars, hacking barriers, and vlogging his new life as a free robot on
+            YouTube.
+          </p>
+        </div>
 
-      <div className='mt-12 grid grid-cols-3 gap-3 sm:gap-6'>
-        {shots.map(s => (
-          <div
-            key={s.src}
-            className='relative aspect-[1320/2868] rounded-2xl overflow-hidden bg-[#1a1530]'
+        <div className='mt-8 flex flex-wrap gap-3'>
+          <a
+            href={APP_STORE}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='rounded-full bg-[#FFCE28] hover:bg-[#ffd852] px-7 py-3.5 text-[#0B0F1E] font-extrabold shadow-lg transition-transform hover:-translate-y-0.5'
           >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              sizes='33vw'
-              className='object-cover'
-            />
-          </div>
-        ))}
-      </div>
+            Download Free on App Store
+          </a>
+          <a
+            href='https://www.youtube.com/@Marblinco'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='rounded-full border border-[#2EE6FF]/50 bg-[#2EE6FF]/10 hover:bg-[#2EE6FF]/20 px-7 py-3.5 text-[#2EE6FF] font-bold transition-transform hover:-translate-y-0.5'
+          >
+            Watch His Vlog (@Marblinco)
+          </a>
+        </div>
 
-      <p className='mt-12 text-dark/60 dark:text-light/60'>
-        <Link
-          href='/marblinco/support'
-          className='underline underline-offset-2'
-        >
-          Support
-        </Link>
-        {' · '}
-        <Link
-          href='/marblinco/privacy'
-          className='underline underline-offset-2'
-        >
-          Privacy
-        </Link>
-      </p>
+        <div className='mt-12 grid grid-cols-3 gap-3 sm:gap-6'>
+          {shots.map(s => (
+            <div
+              key={s.src}
+              className='relative aspect-[1320/2868] rounded-2xl overflow-hidden bg-[#12182D] border border-[#2EE6FF]/20 shadow-xl'
+            >
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                sizes='33vw'
+                className='object-cover'
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className='mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4'>
+          {features.map(f => (
+            <div
+              key={f.tag}
+              className='rounded-2xl bg-[#12182D] border border-[#2EE6FF]/15 p-5'
+            >
+              <p className='text-xs font-bold tracking-widest text-[#FFCE28] mb-1'>
+                {f.tag}
+              </p>
+              <h2 className='text-lg font-bold text-[#F4F7FF] mb-2'>
+                {f.title}
+              </h2>
+              <p className='text-sm text-[#9BA8C7] leading-relaxed'>{f.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className='mt-10 pt-6 border-t border-[#2EE6FF]/15 flex flex-wrap items-center justify-between gap-4 text-sm text-[#9BA8C7]'>
+          <p>Available in 11 languages · Apple iCloud &amp; Game Center ready</p>
+          <p>
+            <Link
+              href='/marblinco/support'
+              className='text-[#2EE6FF] hover:underline underline-offset-2'
+            >
+              Support
+            </Link>
+            {' · '}
+            <Link
+              href='/marblinco/privacy'
+              className='text-[#2EE6FF] hover:underline underline-offset-2'
+            >
+              Privacy Policy
+            </Link>
+          </p>
+        </div>
+      </section>
     </article>
   );
 }
