@@ -133,7 +133,9 @@ export default function MarblincoPage() {
         </div>
 
         <div className='mt-10 pt-6 border-t border-[#2EE6FF]/15 flex flex-wrap items-center justify-between gap-4 text-sm text-[#9BA8C7]'>
-          <p>Available in 11 languages · Apple iCloud &amp; Game Center ready</p>
+          <p>
+            Available in 11 languages · Apple iCloud &amp; Game Center ready
+          </p>
           <p>
             <Link
               href='/marblinco/support'
