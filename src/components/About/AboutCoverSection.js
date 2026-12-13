@@ -1,37 +1,50 @@
 import Image from 'next/image';
 import React from 'react';
-import outbreakCover from '../../../public/outbreak/cover.jpg';
 
 const AboutCoverSection = () => {
   return (
-    <section className='w-full md:h-[75vh] border-b border-solid border-dark/10 dark:border-light/10 flex flex-col md:flex-row items-center justify-center text-dark dark:text-light'>
-      <div className='relative w-full md:w-1/2 h-64 md:h-full md:border-r border-solid border-dark/10 dark:border-light/10'>
-        <Image
-          src={outbreakCover}
-          alt='The sheriff station in Outbreak, the game I am making now'
-          fill
-          className='object-cover object-center'
-          priority
-          sizes='(max-width: 768px) 100vw,(max-width: 1180px) 50vw, 50vw'
-        />
-      </div>
+    <section className='w-full border-b border-white/10 bg-[#07080B] text-[#F4F5F7]'>
+      <div className='max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 grid gap-10 lg:grid-cols-12 items-center'>
+        <div className='lg:col-span-6'>
+          <p className='font-mono text-xs uppercase tracking-[0.24em] text-[#F5B800]'>
+            Ozkan Cimenli &middot; Dallas, TX
+          </p>
+          <h1 className='mt-3 font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.9]'>
+            I make games, and the videos that sell them.
+          </h1>
+          <p className='mt-6 text-base sm:text-lg text-[#C4CCDC] leading-relaxed'>
+            I&apos;m Ozkan Cimenli. I studied software engineering, spent years
+            shipping web apps, and now I run a solo game studio building 3D
+            games for iPhone and Mac. Marblinco: Robot Run is live on the App
+            Store, and Outbreak &mdash; a 4-player co-op zombie shooter &mdash;
+            is heading to Kickstarter next.
+          </p>
+          <p className='mt-4 text-base sm:text-lg text-[#96A0B5] leading-relaxed'>
+            I work mostly alone and use AI tools openly: code assistants,
+            image-to-3D, and local voice models. That&apos;s how one person can
+            ship a game, run its YouTube channel, and still sleep sometimes. The
+            ideas, the taste, and every final call on what ships are mine.
+          </p>
+        </div>
 
-      <div className='w-full md:w-1/2 flex flex-col text-left items-start justify-center px-5 xs:p-10 pb-10 lg:px-16'>
-        <h1 className='font-bold text-4xl xs:text-5xl sxl:text-6xl text-center lg:text-left'>
-          I make games, and the videos that sell them.
-        </h1>
-        <p className='font-medium mt-4 text-base'>
-          I&apos;m Ozkan Cimenli. I studied software engineering, spent years
-          building web apps, and now I make games for iPhone and Mac from
-          Dallas. Marblinco: Robot Run is out on the App Store. Outbreak, a
-          co-op zombie shooter, is what I&apos;m building now.
-        </p>
-        <p className='font-medium mt-4 text-base'>
-          I work mostly alone and I use AI tools heavily: code assistants,
-          image-to-3D, local voice models. That&apos;s how one person can ship a
-          game, run its YouTube channel and still sleep sometimes. The ideas,
-          the taste and the final call on what goes out are mine.
-        </p>
+        <div className='lg:col-span-6'>
+          <figure className='rounded-2xl overflow-hidden border border-white/12 bg-[#0E1016] shadow-2xl'>
+            <div className='relative w-full aspect-video'>
+              <Image
+                src='/outbreak/precinct-day.webp'
+                alt='Ashford County Sheriff Department and Ashford Pharmacy in Outbreak'
+                fill
+                priority
+                sizes='(max-width: 1024px) 100vw, 50vw'
+                className='object-cover object-center'
+              />
+            </div>
+            <figcaption className='px-4 py-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#96A0B5]'>
+              <span>Ashford County Sheriff &middot; Outbreak</span>
+              <span className='text-[#F5B800]'>In-Engine</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );

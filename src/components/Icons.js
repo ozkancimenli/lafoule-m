@@ -339,27 +339,14 @@ export const LinkedinIcon = ({ className, ...rest }) => {
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
-      width={42}
-      height={43}
-      viewBox='0 0 42 43'
+      width={24}
+      height={24}
+      viewBox='0 0 24 24'
+      fill='currentColor'
       className={cx('w-full h-auto', className)}
       {...rest}
     >
-      <g clipPath='url(#a)'>
-        <path
-          fill='#0076B2'
-          d='M38.063 1.792H3.937A2.924 2.924 0 0 0 .985 4.679v34.263a2.924 2.924 0 0 0 2.954 2.881h34.124a2.93 2.93 0 0 0 2.954-2.89V4.67a2.93 2.93 0 0 0-2.953-2.878Z'
-        />
-        <path
-          fill='#fff'
-          d='M6.91 16.797h5.943v19.12H6.91v-19.12Zm2.973-9.516a3.445 3.445 0 1 1 0 6.891 3.445 3.445 0 0 1 0-6.89Zm6.697 9.516h5.696v2.625h.08c.793-1.503 2.73-3.088 5.62-3.088 6.018-.013 7.133 3.948 7.133 9.083v10.5h-5.942v-9.302c0-2.215-.04-5.067-3.088-5.067s-3.566 2.415-3.566 4.922v9.447H16.58v-19.12Z'
-        />
-      </g>
-      <defs>
-        <clipPath id='a'>
-          <path fill='#fff' d='M0 .808h42v42H0z' />
-        </clipPath>
-      </defs>
+      <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z' />
     </svg>
   );
 };
@@ -447,5 +434,121 @@ export const ArrowUpIcon = ({ className, ...rest }) => (
     {...rest}
   >
     <path d='m18 15-6-6-6 6' />
+  </svg>
+);
+
+export const YoutubeIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='currentColor'
+    className={cx('w-full h-auto', className)}
+    {...rest}
+  >
+    <path d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z' />
+  </svg>
+);
+
+export const ArrowUpRightIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='20'
+    height='20'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    className={cx('w-4 h-4', className)}
+    {...rest}
+  >
+    <path d='M7 17 17 7' />
+    <path d='M7 7h10v10' />
+  </svg>
+);
+
+export const PlayIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='20'
+    height='20'
+    viewBox='0 0 24 24'
+    fill='currentColor'
+    className={cx('w-5 h-5', className)}
+    {...rest}
+  >
+    <path d='M8 5.14v14l11-7-11-7z' />
+  </svg>
+);
+
+export const ChevronLeftIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    className={cx('w-5 h-5', className)}
+    {...rest}
+  >
+    <path d='m15 18-6-6 6-6' />
+  </svg>
+);
+
+export const ChevronRightIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    className={cx('w-5 h-5', className)}
+    {...rest}
+  >
+    <path d='m9 18 6-6-6-6' />
+  </svg>
+);
+
+export const CloseIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='24'
+    height='24'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    className={cx('w-5 h-5', className)}
+    {...rest}
+  >
+    <path d='M18 6 6 18' />
+    <path d='m6 6 12 12' />
+  </svg>
+);
+
+export const AppleIcon = ({ className = '', ...rest }) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='20'
+    height='20'
+    viewBox='0 0 24 24'
+    fill='currentColor'
+    className={cx('w-4 h-4', className)}
+    {...rest}
+  >
+    <path d='M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.16.65-2.86 1.47-.63.72-1.18 1.89-1.03 3.01 1.09.08 2.2-.54 2.88-1.36z' />
   </svg>
 );

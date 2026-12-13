@@ -1,29 +1,28 @@
 const siteMetadata = {
-  title: 'Ozkan Cimenli | Games for iPhone and Mac',
+  title: 'Ozkan Cimenli | Solo Game Studio — Outbreak & Marblinco',
   author: 'Ozkan Cimenli',
   headerTitle: 'Ozkan Cimenli',
   description:
-    'Ozkan Cimenli makes games for iPhone and Mac: Outbreak, a co-op zombie shooter, and Marblinco: Robot Run. Plus the YouTube channels and small tools he runs.',
+    'Solo game studio crafting Outbreak (4-player co-op zombie FPS coming to Kickstarter), Marblinco: Robot Run (free on iPhone), and Andre: Dimension Shift.',
   language: 'en-us',
-  theme: 'system', // system, dark or light
+  theme: 'dark',
   siteUrl: 'https://www.ozkancimenli.com',
   siteLogo: '/logo.png',
-  socialBanner: '/social-banner.jpg', // should be in /public folder
+  socialBanner: '/outbreak/hero-street.webp',
   email: 'cimenliozkan1@gmail.com',
   github: 'https://github.com/ozkancimenli',
   twitter: '',
   linkedin: 'https://www.linkedin.com/in/ozkancimenli/',
+  youtube: 'https://www.youtube.com/@Marblinco',
   locale: 'en-US',
   keywords: [
     'Ozkan Cimenli',
+    'Solo game studio',
     'Indie game developer',
     'iPhone games',
     'Mac games',
     'Outbreak',
-    'Marblinco',
-    'OZ Solutions',
-    'CatalogOG',
-    'OmniToolset',
+    'Outbreak Kickstarter',
     'Marblinco: Robot Run',
     'Andre: Dimension Shift',
     'Co-op zombie shooter',
@@ -32,17 +31,17 @@ const siteMetadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ozkancimenli.com',
-    title: 'Ozkan Cimenli | Games for iPhone and Mac',
+    url: 'https://www.ozkancimenli.com',
+    title: 'Ozkan Cimenli | Solo Game Studio — Outbreak & Marblinco',
     description:
-      'Games for iPhone and Mac by Ozkan Cimenli: Outbreak and Marblinco: Robot Run.',
+      'Outbreak (4-player co-op zombie shooter), Marblinco: Robot Run (out now on iPhone), and Andre: Dimension Shift.',
     siteName: 'Ozkan Cimenli',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ozkan Cimenli | Games for iPhone and Mac',
+    title: 'Ozkan Cimenli | Solo Game Studio — Outbreak & Marblinco',
     description:
-      'Games for iPhone and Mac by Ozkan Cimenli: Outbreak and Marblinco: Robot Run.',
+      'Outbreak (4-player co-op zombie shooter), Marblinco: Robot Run (out now on iPhone), and Andre: Dimension Shift.',
     creator: '@cimenliozkan1',
   },
 };

@@ -8,18 +8,12 @@ const BackToTop = () => {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 360);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
-
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-    };
+    toggleVisibility();
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
@@ -33,11 +27,12 @@ const BackToTop = () => {
 
   return (
     <button
+      type='button'
       onClick={scrollToTop}
-      className='fixed bottom-6 right-6 bg-dark text-light dark:bg-light dark:text-dark p-3 rounded-full shadow-lg hover:opacity-90 transition-all duration-300 z-50 group'
+      className='fixed bottom-6 right-6 w-11 h-11 flex items-center justify-center rounded-full bg-[#0E1016]/90 border border-white/15 text-[#F4F5F7] hover:border-[#F5B800] hover:text-[#F5B800] backdrop-blur-md shadow-2xl transition-all duration-200 z-40 group'
       aria-label='Back to top'
     >
-      <ArrowUpIcon className='w-5 h-5 group-hover:scale-110 transition-transform duration-300' />
+      <ArrowUpIcon className='w-5 h-5 group-hover:-translate-y-0.5 transition-transform duration-200' />
     </button>
   );
 };

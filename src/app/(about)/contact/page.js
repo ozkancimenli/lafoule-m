@@ -8,18 +8,28 @@ export const metadata = {
 
 export default function Contact() {
   return (
-    <section className='w-full max-w-4xl px-5 sm:px-10 pt-24 sm:pt-32 pb-24 text-dark dark:text-light'>
-      <h1 className='font-bold text-4xl sm:text-6xl tracking-tight'>Contact</h1>
-      <p className='mt-6 text-lg sm:text-xl text-dark/70 dark:text-light/70 max-w-2xl'>
-        Press, Kickstarter questions, a bug in one of my games, or something
-        else. Email is the best way to reach me.
+    <section className='w-full max-w-4xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-24 text-[#F4F5F7]'>
+      <p className='font-mono text-xs uppercase tracking-[0.24em] text-[#F5B800]'>
+        Direct Line
       </p>
-      <a
-        href={`mailto:${siteMetadata.email}`}
-        className='mt-8 inline-block text-2xl sm:text-3xl font-bold underline underline-offset-4 break-all'
-      >
-        {siteMetadata.email}
-      </a>
+      <h1 className='mt-2 font-display text-5xl sm:text-7xl font-extrabold uppercase tracking-tight leading-[0.9]'>
+        Contact
+      </h1>
+      <p className='mt-5 text-base sm:text-xl text-[#96A0B5] max-w-2xl leading-relaxed'>
+        Press, Kickstarter inquiries, creator codes, or a bug in one of my
+        games. Email is the fastest way to reach me directly.
+      </p>
+      <div className='mt-8 rounded-2xl border border-white/12 bg-[#0E1016] p-6 sm:p-8 inline-block max-w-full'>
+        <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-[#6E778A]'>
+          Studio Email
+        </p>
+        <a
+          href={`mailto:${siteMetadata.email}`}
+          className='mt-2 inline-block font-display text-3xl sm:text-4xl font-bold tracking-wide text-[#F5B800] hover:underline underline-offset-4 break-all'
+        >
+          {siteMetadata.email}
+        </a>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import './globals.css';
 import { cx } from '../utils';
-import { Inter, Manrope } from 'next/font/google';
+import { Barlow_Condensed, Inter, JetBrains_Mono } from 'next/font/google';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import siteMetadata from '../utils/siteMetaData';
@@ -10,6 +10,14 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ReactNode } from 'react';
 import ClientOnlyComponents from './ClientOnlyComponents';
 
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  display: 'swap',
+  variable: '--font-display',
+  preload: true,
+});
+
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -18,19 +26,19 @@ const inter = Inter({
   adjustFontFallback: true,
 });
 
-const manrope = Manrope({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-mr',
+  variable: '--font-mono',
   preload: true,
-  adjustFontFallback: true,
 });
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
     template: `%s | ${siteMetadata.author}`,
-    default: siteMetadata.title, // a default is required when creating a template
+    default: siteMetadata.title,
   },
   description: siteMetadata.description,
   alternates: { canonical: '/' },
@@ -72,7 +80,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' className='dark' suppressHydrationWarning>
       <head>
         <script
           async
@@ -82,9 +90,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body
         className={cx(
+          barlowCondensed.variable,
           inter.variable,
-          manrope.variable,
-          'font-mr bg-light dark:bg-dark'
+          jetbrainsMono.variable,
+          'font-in bg-[#07080B] text-[#F4F5F7] antialiased selection:bg-[#F5B800] selection:text-[#07080B]'
         )}
         suppressHydrationWarning
       >
@@ -92,11 +101,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           dangerouslySetInnerHTML={{
             __html: `(function() {
   try {
-    const theme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (theme === 'dark' || (!theme && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    }
+    document.documentElement.classList.add('dark');
   } catch (e) {}
 })();`,
           }}

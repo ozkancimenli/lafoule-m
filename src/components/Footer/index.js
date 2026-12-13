@@ -1,146 +1,199 @@
 'use client';
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { GithubIcon, LinkedinIcon } from '../Icons';
+
+import Link from 'next/link';
+import Logo from '../Header/Logo';
+import LaunchAlertForm from '../Studio/LaunchAlertForm';
+import {
+  ArrowUpRightIcon,
+  GithubIcon,
+  LinkedinIcon,
+  YoutubeIcon,
+} from '../Icons';
 import siteMetadata from '../../utils/siteMetaData';
-import { trackNewsletterSignup } from '../../hooks/useAnalytics';
 
 const Footer = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm({
-    defaultValues: {
-      email: '',
-    },
-  });
-  const [feedbackMessage, setFeedbackMessage] = useState('');
-  const [feedbackVariant, setFeedbackVariant] = useState('neutral');
-
-  const onSubmit = async data => {
-    try {
-      setFeedbackMessage('');
-      setFeedbackVariant('neutral');
-
-      // The server route saves the email and sends the welcome email,
-      // so the email key never has to be in the browser.
-      const response = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: data.email }),
-      });
-
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-        throw new Error(
-          result.error || "We couldn't save your email. Please try again."
-        );
-      }
-
-      // Track newsletter signup
-      trackNewsletterSignup();
-
-      setFeedbackVariant('success');
-      setFeedbackMessage(
-        "You're on the list. One email when a game launches or a Kickstarter opens."
-      );
-      reset();
-    } catch (error) {
-      setFeedbackVariant('error');
-      setFeedbackMessage(
-        error.message || 'We could not save your email. Try again later.'
-      );
-    }
-  };
-
   return (
-    <footer className='mt-16 rounded-2xl bg-dark dark:bg-[#262626] m-2 sm:m-10 flex flex-col items-center text-light'>
-      <h3 className='mt-16 font-bold text-center text-2xl sm:text-3xl lg:text-4xl px-4'>
-        New games, first
-      </h3>
-      <p className='mt-5 px-4 text-center w-full sm:w-3/5 font-light text-sm sm:text-base'>
-        One email when a game launches or a Kickstarter opens. Nothing else.
-      </p>
+    <footer className='w-full mt-24 border-t border-white/10 bg-[#050608] text-[#F4F5F7]'>
+      <div className='max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-12'>
+        {/* Launch alert strip */}
+        <div className='grid gap-8 lg:grid-cols-12 items-center pb-14 border-b border-white/10'>
+          <div className='lg:col-span-6'>
+            <p className='font-mono text-xs uppercase tracking-[0.22em] text-[#F5B800]'>
+              Kickstarter &amp; Launch Alerts
+            </p>
+            <h3 className='mt-2 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight leading-none'>
+              Never Miss a Drop
+            </h3>
+            <p className='mt-3 text-sm sm:text-base text-[#96A0B5] max-w-lg'>
+              One email when Outbreak opens on Kickstarter or a new game ships.
+              Zero spam, zero filler.
+            </p>
+          </div>
+          <div className='lg:col-span-6 lg:flex lg:justify-end'>
+            <LaunchAlertForm variant='footer' buttonLabel='Notify Me' />
+          </div>
+        </div>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className='mt-6 w-fit sm:min-w-[384px] flex items-stretch bg-light dark:bg-dark p-1 sm:p-2 rounded mx04'
-      >
-        <input
-          type='email'
-          placeholder='Enter your email'
-          {...register('email', {
-            required: 'Email is required',
-            maxLength: {
-              value: 120,
-              message: 'Please use a shorter email address',
-            },
-            pattern: {
-              value:
-                /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@(([^<>()[\]\\.,;:\s@"]+\.)+[^<>()[\]\\.,;:\s@"]{2,})$/i,
-              message: 'Enter a valid email address',
-            },
-          })}
-          className='outline-none w-full bg-transparent pl-2 sm:pl-0 text-dark dark:text-light focus:border-gray focus:ring-0 border-0 border-b mr-2 pb-1 disabled:cursor-not-allowed placeholder:text-gray-500 dark:placeholder:text-gray-400'
-          disabled={isSubmitting}
-          aria-invalid={errors.email ? 'true' : 'false'}
-        />
+        {/* Studio sitemap */}
+        <div className='py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12'>
+          <div className='lg:col-span-4'>
+            <Logo />
+            <p className='mt-4 text-sm text-[#96A0B5] leading-relaxed max-w-xs'>
+              Independent solo game studio crafting 3D worlds for iPhone and Mac
+              on one Mac Studio.
+            </p>
+            <div className='mt-6 flex items-center gap-4'>
+              <a
+                href={
+                  siteMetadata.youtube || 'https://www.youtube.com/@Marblinco'
+                }
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label='Watch on YouTube'
+                className='w-5 h-5 text-[#96A0B5] hover:text-[#F5B800] transition-colors'
+              >
+                <YoutubeIcon />
+              </a>
+              <a
+                href={siteMetadata.github}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label='Check my profile on GitHub'
+                className='w-5 h-5 text-[#96A0B5] hover:text-[#F5B800] transition-colors fill-current'
+              >
+                <GithubIcon className='fill-current' />
+              </a>
+              <a
+                href={siteMetadata.linkedin}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label='Reach out via LinkedIn'
+                className='w-5 h-5 text-[#96A0B5] hover:text-[#F5B800] transition-colors'
+              >
+                <LinkedinIcon />
+              </a>
+            </div>
+          </div>
 
-        <button
-          type='submit'
-          className='bg-dark text-light dark:text-dark dark:bg-light cursor-pointer font-medium rounded px-3 sm:px-5 py-1 transition-colors duration-200 hover:bg-light hover:text-dark dark:hover:bg-dark dark:hover:text-light disabled:cursor-not-allowed disabled:opacity-70'
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Joining...' : 'Join'}
-        </button>
-      </form>
-      <div className='mt-3 min-h-[1.5rem] text-sm font-light'>
-        {errors.email && (
-          <p className='text-rose-300 dark:text-rose-200'>
-            {errors.email.message}
-          </p>
-        )}
-        {feedbackMessage && (
-          <p
-            className={
-              feedbackVariant === 'success'
-                ? 'text-emerald-300 dark:text-emerald-200'
-                : 'text-rose-300 dark:text-rose-200'
-            }
-          >
-            {feedbackMessage}
-          </p>
-        )}
-      </div>
-      <div className='flex items-center mt-8'>
-        <a
-          href={siteMetadata.linkedin}
-          className='inline-block w-6 h-6 mr-4'
-          aria-label='Reach out to me via LinkedIn'
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          <LinkedinIcon className='hover:scale-125 transition-all ease duration-200' />
-        </a>
-        {/* X/Twitter removed per request */}
-        <a
-          href={siteMetadata.github}
-          className='inline-block w-6 h-6 mr-4 fill-light'
-          aria-label='Check my profile on Github'
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          <GithubIcon className='fill-light hover:scale-125 transition-all ease duration-200' />
-        </a>
-      </div>
+          <div className='lg:col-span-3'>
+            <p className='font-mono text-xs uppercase tracking-[0.2em] text-[#6E778A]'>
+              Games
+            </p>
+            <ul className='mt-4 space-y-2.5 text-sm text-[#C6CDD9]'>
+              <li>
+                <Link
+                  href='/outbreak'
+                  className='hover:text-[#F5B800] transition-colors'
+                >
+                  Outbreak
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/marblinco'
+                  className='hover:text-[#2EE6FF] transition-colors'
+                >
+                  Marblinco: Robot Run
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/andre'
+                  className='hover:text-white transition-colors'
+                >
+                  Andre: Dimension Shift
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-      <div className='w-full  mt-16 md:mt-24 relative font-medium border-t border-solid border-light/20 py-6 px-8 flex  flex-col md:flex-row items-center justify-between'>
-        <span className='text-center'>
-          &copy;{new Date().getFullYear()} Ozkan Cimenli
-        </span>
-        <div className='text-center'>Made in Dallas, Texas</div>
+          <div className='lg:col-span-2'>
+            <p className='font-mono text-xs uppercase tracking-[0.2em] text-[#6E778A]'>
+              Studio
+            </p>
+            <ul className='mt-4 space-y-2.5 text-sm text-[#C6CDD9]'>
+              <li>
+                <Link
+                  href='/about'
+                  className='hover:text-white transition-colors'
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/blogs'
+                  className='hover:text-white transition-colors'
+                >
+                  Devlog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/contact'
+                  className='hover:text-white transition-colors'
+                >
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <a
+                  href='/marblinco/press.html'
+                  className='hover:text-white transition-colors'
+                >
+                  Press Kit
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className='lg:col-span-3'>
+            <p className='font-mono text-xs uppercase tracking-[0.2em] text-[#6E778A]'>
+              Other Ventures
+            </p>
+            <ul className='mt-4 space-y-2.5 text-sm text-[#96A0B5]'>
+              <li>
+                <a
+                  href='https://www.omnitoolset.com'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-1 hover:text-white transition-colors'
+                >
+                  OmniToolset
+                  <ArrowUpRightIcon className='w-3.5 h-3.5 opacity-70' />
+                </a>
+              </li>
+              <li>
+                <a
+                  href='https://ozsolutionsusa.com'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-1 hover:text-white transition-colors'
+                >
+                  OZ Solutions
+                  <ArrowUpRightIcon className='w-3.5 h-3.5 opacity-70' />
+                </a>
+              </li>
+              <li>
+                <a
+                  href='https://catalogog.com'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='inline-flex items-center gap-1 hover:text-white transition-colors'
+                >
+                  CatalogOG
+                  <ArrowUpRightIcon className='w-3.5 h-3.5 opacity-70' />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Copyright bar */}
+        <div className='pt-6 pb-4 pr-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#6E778A]'>
+          <span>&copy;{new Date().getFullYear()} Ozkan Cimenli</span>
+          <span>Made in Dallas, TX</span>
+        </div>
       </div>
     </footer>
   );
