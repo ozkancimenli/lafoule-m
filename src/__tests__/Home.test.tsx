@@ -51,18 +51,24 @@ describe('Home Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('features Marblinco first and Outbreak second without Andre on homepage', () => {
+  it('acts as a multi-page hub linking to Marblinco, Outbreak, Games, and Zeroline without Andre', () => {
     const { container } = render(<Home />);
     expect(
+      screen.getByRole('link', { name: /View All Games/i })
+    ).toHaveAttribute('href', '/games');
+    expect(
+      screen.getByRole('link', { name: /Enter Zeroline Universe/i })
+    ).toHaveAttribute('href', '/zeroline');
+    expect(
       screen.getByRole('heading', {
-        level: 2,
+        level: 3,
         name: /Marblinco:\s*Robot Run/i,
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        level: 2,
-        name: /Outbreak — Day Zero in Ashford/i,
+        level: 3,
+        name: /Outbreak: Ashford/i,
       })
     ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Andre: Dimension Shift/i);

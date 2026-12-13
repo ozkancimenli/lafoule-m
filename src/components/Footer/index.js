@@ -77,9 +77,17 @@ const Footer = () => {
 
           <div className='lg:col-span-3'>
             <p className='font-mono text-xs uppercase tracking-[0.2em] text-[#6E778A]'>
-              Games
+              Games &amp; Universe
             </p>
             <ul className='mt-4 space-y-2.5 text-sm text-[#C6CDD9]'>
+              <li>
+                <Link
+                  href='/games'
+                  className='hover:text-white transition-colors'
+                >
+                  All Games
+                </Link>
+              </li>
               <li>
                 <Link
                   href='/marblinco'
@@ -93,7 +101,15 @@ const Footer = () => {
                   href='/outbreak'
                   className='hover:text-[#F5B800] transition-colors'
                 >
-                  Outbreak
+                  Outbreak: Ashford
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/zeroline'
+                  className='hover:text-[#2EE6FF] transition-colors'
+                >
+                  Zeroline Universe
                 </Link>
               </li>
             </ul>
@@ -135,6 +151,22 @@ const Footer = () => {
                 >
                   Press Kit
                 </a>
+              </li>
+              <li>
+                <Link
+                  href='/marblinco/privacy'
+                  className='hover:text-white transition-colors'
+                >
+                  Marblinco Privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href='/outbreak/privacy'
+                  className='hover:text-white transition-colors'
+                >
+                  Outbreak Privacy
+                </Link>
               </li>
             </ul>
           </div>

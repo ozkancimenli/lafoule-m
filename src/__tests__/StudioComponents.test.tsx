@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 import Header from '../components/Header';
 import MediaGallery from '../components/Outbreak/MediaGallery';
 import LaunchAlertForm from '../components/Studio/LaunchAlertForm';
+import UniverseTimeline from '../components/Zeroline/UniverseTimeline';
 import { OUTBREAK_GALLERY } from '../data/studio';
 
 jest.mock('next/navigation', () => ({
@@ -87,5 +88,25 @@ describe('Studio Interactive Components', () => {
     expect(
       await screen.findByText(/You're on the launch list/i)
     ).toBeInTheDocument();
+  });
+
+  it('switches eras in Zeroline UniverseTimeline with canon-clean copy', () => {
+    const { container } = render(<UniverseTimeline />);
+    expect(
+      screen.getByRole('heading', { level: 3, name: /01 \/\/ The Good Line/i })
+    ).toBeInTheDocument();
+
+    const dayZeroTab = screen.getByRole('tab', {
+      name: /Day Zero in Ashford/i,
+    });
+    fireEvent.click(dayZeroTab);
+    expect(dayZeroTab).toHaveAttribute('aria-selected', 'true');
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /05 \/\/ Day Zero in Ashford/i,
+      })
+    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Ashford,\s*Texas/i);
   });
 });

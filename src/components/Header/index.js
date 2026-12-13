@@ -10,8 +10,10 @@ import { MARBLINCO_APP_STORE } from '../../data/studio';
 import { cx } from '../../utils';
 
 const NAV_ITEMS = [
+  { label: 'Games', href: '/games' },
   { label: 'Marblinco', href: '/marblinco' },
   { label: 'Outbreak', href: '/outbreak' },
+  { label: 'Zeroline', href: '/zeroline' },
   { label: 'Devlog', href: '/blogs' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
@@ -56,7 +58,7 @@ const Header = () => {
 
         <nav
           aria-label='Primary navigation'
-          className='hidden lg:flex items-center gap-7'
+          className='hidden lg:flex items-center gap-5 xl:gap-7'
         >
           {NAV_ITEMS.map(item => {
             const isActive =

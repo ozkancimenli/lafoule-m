@@ -157,15 +157,39 @@ export default function OutbreakPage() {
             mine. Everything on this page is captured directly from the running
             game.
           </p>
-          <p className='mt-6 text-sm text-[#96A0B5]'>
-            Press or Kickstarter questions?{' '}
-            <Link
-              href='/contact'
-              className='text-[#F5B800] hover:underline underline-offset-4 font-semibold'
-            >
-              Get in touch &rarr;
-            </Link>
-          </p>
+          <div className='mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-sm text-[#96A0B5]'>
+            <p>
+              Press or Kickstarter questions?{' '}
+              <Link
+                href='/contact'
+                className='text-[#F5B800] hover:underline underline-offset-4 font-semibold'
+              >
+                Get in touch &rarr;
+              </Link>
+            </p>
+            <p className='flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]'>
+              <Link
+                href='/zeroline'
+                className='text-[#2EE6FF] hover:underline underline-offset-4'
+              >
+                Zeroline Universe
+              </Link>
+              <span aria-hidden='true'>&middot;</span>
+              <Link
+                href='/outbreak/support'
+                className='text-[#F5B800] hover:underline underline-offset-4'
+              >
+                Support
+              </Link>
+              <span aria-hidden='true'>&middot;</span>
+              <Link
+                href='/outbreak/privacy'
+                className='text-[#F5B800] hover:underline underline-offset-4'
+              >
+                Privacy Policy
+              </Link>
+            </p>
+          </div>
         </section>
       </div>
     </article>
