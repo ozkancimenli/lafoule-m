@@ -141,8 +141,7 @@ export default function Home(): JSX.Element {
                 </h3>
                 <p className='mt-3 text-sm sm:text-base text-[#96A0B5] leading-relaxed'>
                   The end of the world is trending. A 4-player co-op zombie FPS
-                  for iPhone and Mac starting inside Lockup Cell 02 at 05:14 AM
-                  on Day Zero.
+                  for iPhone and Mac.
                 </p>
               </div>
               <div className='mt-6 flex flex-wrap items-center gap-3'>
@@ -181,16 +180,13 @@ export default function Home(): JSX.Element {
           <div className='relative z-10 p-8 sm:p-12 lg:p-14 grid gap-8 lg:grid-cols-12 items-center'>
             <div className='lg:col-span-8'>
               <p className='font-mono text-xs uppercase tracking-[0.24em] text-[#2EE6FF]'>
-                Transmedia Codex &middot; 100-Year Clock &middot; 8 Arcs
-                &middot; 64 Episodes
+                Shared Universe
               </p>
               <h2 className='mt-2 font-display text-5xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.9]'>
-                Zeroline <span className='text-[#F5B800]'>Universe</span>
+                Zeroline
               </h2>
               <p className='mt-4 text-base sm:text-lg text-[#C4CCDC] max-w-2xl leading-relaxed'>
-                From The Line&apos;s sealed ice room in Year 1 to Day Zero at
-                03:42 AM in Ashford County &mdash; explore the interactive
-                timeline, Squad 1 dossiers, and every connected story.
+                One world. More than one story. Everything starts in Ashford.
               </p>
             </div>
             <div className='lg:col-span-4 lg:flex lg:justify-end'>
@@ -198,7 +194,7 @@ export default function Home(): JSX.Element {
                 href='/zeroline'
                 className='inline-flex items-center gap-2 rounded-lg bg-[#2EE6FF] hover:bg-[#5CEDFF] px-7 py-4 font-display text-xl font-bold uppercase tracking-wider text-[#07080B] shadow-lg transition-transform hover:-translate-y-0.5'
               >
-                Enter Zeroline Universe &rarr;
+                Enter Zeroline &rarr;
               </Link>
             </div>
           </div>

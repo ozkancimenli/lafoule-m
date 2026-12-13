@@ -155,9 +155,8 @@ export default function GamesPage() {
               The end of the world is trending.
             </p>
             <p className='mt-3 text-sm sm:text-base text-[#96A0B5] leading-relaxed'>
-              A 4-player co-op zombie FPS for iPhone and Mac. Wake up in Lockup
-              Cell 02 at 05:14 AM, fight out of Ashford County across 8 story
-              arcs, and stream every second live.
+              A 4-player co-op zombie FPS for iPhone and Mac. Fight out of
+              Ashford on Day Zero &mdash; live on stream.
             </p>
 
             <div className='mt-7 flex flex-wrap items-center gap-3'>
@@ -171,7 +170,7 @@ export default function GamesPage() {
                 href='/zeroline'
                 className='inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 px-5 py-3 font-display text-lg font-bold uppercase tracking-wider text-[#F4F5F7] transition-colors'
               >
-                Zeroline Lore &rarr;
+                Zeroline &rarr;
               </Link>
             </div>
 
@@ -197,21 +196,20 @@ export default function GamesPage() {
         <section className='rounded-3xl border border-[#2EE6FF]/25 bg-[#0E1016] studio-grid-bg p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6'>
           <div>
             <p className='font-mono text-xs uppercase tracking-[0.22em] text-[#2EE6FF]'>
-              Connected Universe &middot; Year 1 &mdash; Year 100
+              Shared Universe
             </p>
             <h2 className='mt-2 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight'>
-              Explore the Zeroline Universe
+              Zeroline
             </h2>
             <p className='mt-2 text-sm sm:text-base text-[#96A0B5] max-w-2xl'>
-              Read the 100-year timeline behind The Line, Squad 1, Ashford’s
-              8-arc campaign, and Marblinco’s Hall Three connection.
+              One world behind Outbreak and future stories. No spoilers.
             </p>
           </div>
           <Link
             href='/zeroline'
             className='shrink-0 inline-flex items-center gap-2 rounded-lg border border-[#2EE6FF]/40 bg-[#2EE6FF]/10 hover:bg-[#2EE6FF]/20 px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wider text-[#2EE6FF] transition-colors'
           >
-            Enter Codex
+            Enter Zeroline
             <ArrowUpRightIcon className='w-4 h-4' />
           </Link>
         </section>

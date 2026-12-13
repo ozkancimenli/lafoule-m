@@ -57,7 +57,7 @@ describe('Home Page', () => {
       screen.getByRole('link', { name: /View All Games/i })
     ).toHaveAttribute('href', '/games');
     expect(
-      screen.getByRole('link', { name: /Enter Zeroline Universe/i })
+      screen.getByRole('link', { name: /Enter Zeroline/i })
     ).toHaveAttribute('href', '/zeroline');
     expect(
       screen.getByRole('heading', {

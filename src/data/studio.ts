@@ -119,7 +119,7 @@ export const OUTBREAK_GALLERY: GalleryItem[] = [
   },
   {
     src: '/outbreak/gameplay-lobby.webp',
-    alt: 'Deputy Ray Okafor arming up inside the Ashford Sheriff Precinct lobby during the Code Red lockdown',
+    alt: 'Deputy Ray Okafor arming up inside the Ashford Sheriff Precinct lobby',
     caption: 'Deputy Ray Okafor · Precinct Lobby',
     badge: 'GAMEPLAY',
   },

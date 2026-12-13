@@ -5,6 +5,7 @@ import MediaGallery from '../components/Outbreak/MediaGallery';
 import LaunchAlertForm from '../components/Studio/LaunchAlertForm';
 import UniverseTimeline from '../components/Zeroline/UniverseTimeline';
 import { OUTBREAK_GALLERY } from '../data/studio';
+import { ZEROLINE_CHAPTERS, ZEROLINE_ERAS } from '../data/zeroline';
 
 jest.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -90,23 +91,56 @@ describe('Studio Interactive Components', () => {
     ).toBeInTheDocument();
   });
 
-  it('switches eras in Zeroline UniverseTimeline with canon-clean copy', () => {
+  it('switches signal files in Zeroline UniverseTimeline without plot spoilers', () => {
     const { container } = render(<UniverseTimeline />);
     expect(
-      screen.getByRole('heading', { level: 3, name: /01 \/\/ The Good Line/i })
+      screen.getByRole('heading', { level: 3, name: /01 \/\/ Ashford/i })
     ).toBeInTheDocument();
 
-    const dayZeroTab = screen.getByRole('tab', {
-      name: /Day Zero in Ashford/i,
+    const broadcastTab = screen.getByRole('tab', {
+      name: /The Broadcast/i,
     });
-    fireEvent.click(dayZeroTab);
-    expect(dayZeroTab).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(broadcastTab);
+    expect(broadcastTab).toHaveAttribute('aria-selected', 'true');
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /05 \/\/ Day Zero in Ashford/i,
+        name: /02 \/\/ The Broadcast/i,
       })
     ).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/Ashford,\s*Texas/i);
+
+    const combinedText = `${container.textContent ?? ''} ${JSON.stringify({
+      ZEROLINE_ERAS,
+      ZEROLINE_CHAPTERS,
+    })}`;
+    const bannedTerms = [
+      /The Line/i,
+      /\bAlexander\b/i,
+      /\bElena\b/i,
+      /ice room/i,
+      /Eight Days/i,
+      /No Cure/i,
+      /Unit 47/i,
+      /Hall Three/i,
+      /Cedar Hollow/i,
+      /Brightwater/i,
+      /Clearwater/i,
+      /Without Her/i,
+      /\bReturn\b/i,
+      /Red Code/i,
+      /Off Air/i,
+      /X Road/i,
+      /64 episodes/i,
+      /8 arcs/i,
+      /Rosa Delgado/i,
+      /Tomas Reyes/i,
+      /03:42/i,
+      /05:14/i,
+      /100-year/i,
+      /Ashford,\s*Texas/i,
+    ];
+    for (const pattern of bannedTerms) {
+      expect(combinedText).not.toMatch(pattern);
+    }
   });
 });

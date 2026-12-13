@@ -56,9 +56,9 @@ export default function OutbreakPage() {
           </p>
           <p className='mt-4 max-w-2xl text-base sm:text-lg text-[#C4CCDC] leading-relaxed'>
             Jade Ventura went live from Lockup Cell 02 inside Ashford County
-            Sheriff Precinct 01. Then the locks glitched open, the security
-            lights flickered, and her chat started asking why the people outside
-            were not blinking.
+            Sheriff Precinct 01. Then the locks glitched open, the lights
+            flickered, and her chat started asking why the people outside were
+            not blinking.
           </p>
         </div>
       </section>
