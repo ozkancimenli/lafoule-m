@@ -82,14 +82,6 @@ const Footer = () => {
             <ul className='mt-4 space-y-2.5 text-sm text-[#C6CDD9]'>
               <li>
                 <Link
-                  href='/outbreak'
-                  className='hover:text-[#F5B800] transition-colors'
-                >
-                  Outbreak
-                </Link>
-              </li>
-              <li>
-                <Link
                   href='/marblinco'
                   className='hover:text-[#2EE6FF] transition-colors'
                 >
@@ -98,10 +90,10 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  href='/andre'
-                  className='hover:text-white transition-colors'
+                  href='/outbreak'
+                  className='hover:text-[#F5B800] transition-colors'
                 >
-                  Andre: Dimension Shift
+                  Outbreak
                 </Link>
               </li>
             </ul>

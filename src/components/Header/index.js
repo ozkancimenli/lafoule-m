@@ -4,14 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
-import { GithubIcon, YoutubeIcon } from '../Icons';
+import { AppleIcon, GithubIcon, YoutubeIcon } from '../Icons';
 import siteMetadata from '../../utils/siteMetaData';
+import { MARBLINCO_APP_STORE } from '../../data/studio';
 import { cx } from '../../utils';
 
 const NAV_ITEMS = [
-  { label: 'Outbreak', href: '/outbreak' },
   { label: 'Marblinco', href: '/marblinco' },
-  { label: 'Andre', href: '/andre' },
+  { label: 'Outbreak', href: '/outbreak' },
   { label: 'Devlog', href: '/blogs' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
@@ -69,7 +69,7 @@ const Header = () => {
                 className={cx(
                   'relative font-mono text-xs uppercase tracking-[0.16em] py-1 transition-colors',
                   isActive
-                    ? 'text-[#F5B800]'
+                    ? 'text-[#FFCE28]'
                     : 'text-[#C6CDD9] hover:text-white'
                 )}
               >
@@ -77,7 +77,7 @@ const Header = () => {
                 {isActive && (
                   <span
                     aria-hidden='true'
-                    className='absolute -bottom-1 left-0 right-0 h-[2px] bg-[#F5B800]'
+                    className='absolute -bottom-1 left-0 right-0 h-[2px] bg-[#FFCE28]'
                   />
                 )}
               </Link>
@@ -104,16 +104,15 @@ const Header = () => {
           >
             <GithubIcon className='fill-current' />
           </a>
-          <Link
-            href='/#kickstarter-notify'
-            className='inline-flex items-center gap-2 rounded-full bg-[#F5B800] hover:bg-[#FFC929] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07080B] transition-all'
+          <a
+            href={MARBLINCO_APP_STORE}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-flex items-center gap-2 rounded-full bg-[#FFCE28] hover:bg-[#FFD852] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07080B] transition-all'
           >
-            <span
-              aria-hidden='true'
-              className='w-2 h-2 rounded-full bg-[#E53935] animate-pulse-live'
-            />
-            Kickstarter Alerts
-          </Link>
+            <AppleIcon className='w-3.5 h-3.5' />
+            Play Marblinco
+          </a>
         </div>
 
         <button
@@ -122,7 +121,7 @@ const Header = () => {
           aria-label='Toggle navigation menu'
           aria-expanded={menuOpen}
           aria-controls='mobile-studio-nav'
-          className='lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-[#0E1016]/80 text-[#F4F5F7] hover:border-[#F5B800]/60 transition-colors'
+          className='lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-[#0E1016]/80 text-[#F4F5F7] hover:border-[#FFCE28]/60 transition-colors'
         >
           <span className='sr-only'>Menu</span>
           <div className='w-5 h-4 relative flex flex-col justify-between'>
@@ -166,7 +165,7 @@ const Header = () => {
                     onClick={() => setMenuOpen(false)}
                     className={cx(
                       'block py-3.5 font-display text-2xl font-bold uppercase tracking-wider transition-colors',
-                      isActive ? 'text-[#F5B800]' : 'text-[#F4F5F7]'
+                      isActive ? 'text-[#FFCE28]' : 'text-[#F4F5F7]'
                     )}
                   >
                     {item.label}
@@ -176,17 +175,16 @@ const Header = () => {
             })}
           </ul>
           <div className='mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4'>
-            <Link
-              href='/#kickstarter-notify'
+            <a
+              href={MARBLINCO_APP_STORE}
+              target='_blank'
+              rel='noopener noreferrer'
               onClick={() => setMenuOpen(false)}
-              className='inline-flex items-center gap-2 rounded-lg bg-[#F5B800] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#07080B]'
+              className='inline-flex items-center gap-2 rounded-lg bg-[#FFCE28] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#07080B]'
             >
-              <span
-                aria-hidden='true'
-                className='w-2 h-2 rounded-full bg-[#E53935]'
-              />
-              Kickstarter Alerts
-            </Link>
+              <AppleIcon className='w-3.5 h-3.5' />
+              Play Marblinco
+            </a>
             <div className='flex items-center gap-4'>
               <a
                 href={

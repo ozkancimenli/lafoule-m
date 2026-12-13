@@ -35,42 +35,37 @@ jest.mock('next/image', () => ({
 }));
 
 describe('Home Page', () => {
-  it('opens with Outbreak flagship hero and switches hero channels', () => {
+  it('opens with Marblinco flagship hero and switches to Outbreak', () => {
     render(<Home />);
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Marblinco:\s*Robot Run/i,
+      })
+    ).toBeInTheDocument();
+
+    const outbreakTab = screen.getByRole('tab', { name: /Outbreak/i });
+    fireEvent.click(outbreakTab);
     expect(
       screen.getByRole('heading', { level: 1, name: /^Outbreak$/i })
     ).toBeInTheDocument();
-
-    const marblincoTab = screen.getByRole('tab', { name: /Marblinco/i });
-    fireEvent.click(marblincoTab);
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /Marblinco: Robot Run/i,
-      })
-    ).toBeInTheDocument();
-
-    const andreTab = screen.getByRole('tab', { name: /Andre/i });
-    fireEvent.click(andreTab);
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /Andre: Dimension Shift/i,
-      })
-    ).toBeInTheDocument();
   });
 
-  it('features all three flagship studio games', () => {
-    render(<Home />);
+  it('features Marblinco first and Outbreak second without Andre on homepage', () => {
+    const { container } = render(<Home />);
     expect(
-      screen.getByRole('heading', { name: /Outbreak — Day Zero in Ashford/i })
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Marblinco:\s*Robot Run/i,
+      })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /Marblinco:\s*Robot Run/i })
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Outbreak — Day Zero in Ashford/i,
+      })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Andre: Dimension Shift/i })
-    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Andre: Dimension Shift/i);
   });
 
   it('enforces Outbreak Ashford canon with no Texas reference', () => {

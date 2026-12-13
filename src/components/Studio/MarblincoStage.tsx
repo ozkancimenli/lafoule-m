@@ -2,8 +2,13 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { cx } from '../../utils';
 
-const MarblincoStage = () => {
+type MarblincoStageProps = {
+  compact?: boolean;
+};
+
+const MarblincoStage = ({ compact = false }: MarblincoStageProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -21,8 +26,13 @@ const MarblincoStage = () => {
   }, []);
 
   return (
-    <div className='relative w-full py-6 sm:py-10 flex items-center justify-center'>
-      {/* Ambient neon glow */}
+    <div
+      className={cx(
+        'relative w-full flex items-center justify-center',
+        compact ? 'py-2 sm:py-4' : 'py-6 sm:py-10'
+      )}
+    >
+      {/* Ambient neon cyan + magenta sunset glow */}
       <div
         aria-hidden='true'
         className='pointer-events-none absolute inset-0 flex items-center justify-center'
@@ -30,11 +40,16 @@ const MarblincoStage = () => {
         <div className='w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#2EE6FF]/20 blur-[95px]' />
       </div>
 
-      {/* Left angled preview frame */}
-      <div className='hidden sm:block relative w-36 lg:w-44 aspect-[9/19.5] rounded-[1.75rem] overflow-hidden border border-[#2EE6FF]/25 bg-[#0B0F1E] shadow-2xl -rotate-6 -mr-8 translate-y-4 opacity-80'>
+      {/* Left angled v2.1 Neon District preview */}
+      <div
+        className={cx(
+          'hidden sm:block relative aspect-[9/19.5] rounded-[1.75rem] overflow-hidden border border-[#2EE6FF]/30 bg-[#0B0F1E] shadow-2xl -rotate-6 -mr-8 translate-y-4 opacity-90',
+          compact ? 'w-32 lg:w-40' : 'w-36 lg:w-44'
+        )}
+      >
         <Image
-          src='/marblinco/clean/drones.webp'
-          alt='Marblinco outrunning security drones in the neon city'
+          src='/marblinco/clean/neon.webp'
+          alt='Marblinco sprinting through the Electric Neon District'
           fill
           sizes='180px'
           className='object-cover'
@@ -42,7 +57,14 @@ const MarblincoStage = () => {
       </div>
 
       {/* Center Titanium iPhone Frame with live muted gameplay loop */}
-      <div className='relative z-10 w-[230px] sm:w-[260px] lg:w-[276px] aspect-[9/19.5] rounded-[2.6rem] border-[6px] border-[#272D3D] bg-[#05060A] shadow-[0_32px_90px_rgba(46,230,255,0.22)] overflow-hidden ring-1 ring-white/15'>
+      <div
+        className={cx(
+          'relative z-10 aspect-[9/19.5] rounded-[2.6rem] border-[6px] border-[#272D3D] bg-[#05060A] shadow-[0_32px_90px_rgba(46,230,255,0.24)] overflow-hidden ring-1 ring-white/15',
+          compact
+            ? 'w-[215px] sm:w-[240px] lg:w-[258px]'
+            : 'w-[230px] sm:w-[260px] lg:w-[276px]'
+        )}
+      >
         {/* Dynamic Island pill */}
         <div
           aria-hidden='true'
@@ -52,7 +74,7 @@ const MarblincoStage = () => {
         {reduceMotion ? (
           <Image
             src='/marblinco/clean/hero.webp'
-            alt='Marblinco running down a neon city street'
+            alt='Marblinco escaping Golden Hour Downtown'
             fill
             sizes='280px'
             className='object-cover'
@@ -73,11 +95,16 @@ const MarblincoStage = () => {
         )}
       </div>
 
-      {/* Right angled preview frame */}
-      <div className='hidden sm:block relative w-36 lg:w-44 aspect-[9/19.5] rounded-[1.75rem] overflow-hidden border border-[#FFCE28]/25 bg-[#0B0F1E] shadow-2xl rotate-6 -ml-8 translate-y-4 opacity-80'>
+      {/* Right angled v2.1 ROUTE VIP Car Surf preview */}
+      <div
+        className={cx(
+          'hidden sm:block relative aspect-[9/19.5] rounded-[1.75rem] overflow-hidden border border-[#FFCE28]/30 bg-[#0B0F1E] shadow-2xl rotate-6 -ml-8 translate-y-4 opacity-90',
+          compact ? 'w-32 lg:w-40' : 'w-36 lg:w-44'
+        )}
+      >
         <Image
           src='/marblinco/clean/vip.webp'
-          alt='Marblinco surfing a ROUTE VIP SUV down a neon avenue'
+          alt='Marblinco surfing a blue ROUTE VIP sports car into the Neon District'
           fill
           sizes='180px'
           className='object-cover'

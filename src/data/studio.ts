@@ -1,6 +1,8 @@
 export const MARBLINCO_APP_STORE =
   'https://apps.apple.com/us/app/marblinco-robot-run/id6838980223';
 
+export const MARBLINCO_ICON = '/marblinco/clean/icon.webp';
+
 export type GalleryItem = {
   src: string;
   alt: string;
@@ -9,12 +11,12 @@ export type GalleryItem = {
 };
 
 export type HeroSlide = {
-  id: 'outbreak' | 'marblinco' | 'andre';
+  id: 'marblinco' | 'outbreak';
   index: string;
   title: string;
   shortTitle: string;
   status: string;
-  statusTone: 'live' | 'out' | 'rebuild';
+  statusTone: 'live' | 'out';
   platforms: string;
   tagline: string;
   blurb: string;
@@ -33,6 +35,62 @@ export type HeroSlide = {
     href: string;
   };
 };
+
+export const MARBLINCO_GALLERY: GalleryItem[] = [
+  {
+    src: '/marblinco/clean/hero.webp',
+    alt: 'Marblinco wearing a traffic cone hat and yellow dishwashing gloves escaping through Golden Hour Downtown',
+    caption: 'Golden Hour Downtown',
+    badge: 'IN-ENGINE',
+  },
+  {
+    src: '/marblinco/clean/neon.webp',
+    alt: 'Marblinco sprinting beneath magenta archways in the Electric Neon District',
+    caption: 'Electric Neon District',
+    badge: 'IN-ENGINE',
+  },
+  {
+    src: '/marblinco/clean/vip.webp',
+    alt: 'Marblinco surfing on top of a blue ROUTE VIP sports car into the Neon District',
+    caption: 'ROUTE VIP Car Surf',
+    badge: 'GAMEPLAY',
+  },
+  {
+    src: '/marblinco/clean/skyline.webp',
+    alt: 'Marblinco car-surfing beneath a full moon neon skyline with 2X Coins active',
+    caption: 'Neon Skyline · 2X Coins',
+    badge: 'GAMEPLAY',
+  },
+  {
+    src: '/marblinco/clean/harbor.webp',
+    alt: 'Marblinco dodging the Harbor Enforcer boss drone in the rain at Coastal Twilight Harbor',
+    caption: 'Coastal Twilight Harbor',
+    badge: 'GAMEPLAY',
+  },
+];
+
+export const MARBLINCO_FEATURES = [
+  {
+    tag: '01 · ESCAPE',
+    title: '3 Neon City Zones',
+    body: 'Sprint from Golden Hour Downtown through the Electric Neon District to the Coastal Twilight Harbor, with escalating laps and dynamic weather.',
+  },
+  {
+    tag: '02 · HACK & BOSS',
+    title: 'Hack Cars & 5-HP Apex Boss',
+    body: 'Chain EMP car hacks, trigger 10x Fever Mode, dodge orbital lasers, and defeat 5-HP Apex Interceptor Boss Drones in slow-mo.',
+  },
+  {
+    tag: '03 · LIVE-OPS',
+    title: 'Season Pass, Weekend 2X & iCloud',
+    body: 'Climb the 30-day Escape Pass, earn automatic Weekend 2X Coins every Sat–Sun UTC, and sync across iPhones with Apple iCloud.',
+  },
+  {
+    tag: '04 · VLOG',
+    title: 'Weekly Street Codes',
+    body: 'Watch Marblinco figure out human life on YouTube (@Marblinco) and redeem weekly video Street Codes in Settings for free gems and hacks.',
+  },
+];
 
 export const OUTBREAK_GALLERY: GalleryItem[] = [
   {
@@ -100,39 +158,6 @@ export const OUTBREAK_PILLARS = [
   },
 ];
 
-export const MARBLINCO_GALLERY: GalleryItem[] = [
-  {
-    src: '/marblinco/clean/hero.webp',
-    alt: 'Marblinco wearing a Viking helmet and yellow dishwashing gloves sprinting through a neon city street',
-    caption: 'Electric Neon District',
-    badge: 'IN-ENGINE',
-  },
-  {
-    src: '/marblinco/clean/drones.webp',
-    alt: 'Marblinco outrunning twin hovering security drones down a cyberpunk avenue',
-    caption: 'Security Drone Pursuit',
-    badge: 'IN-ENGINE',
-  },
-  {
-    src: '/marblinco/clean/vip.webp',
-    alt: 'Marblinco surfing on top of a black ROUTE VIP SUV through neon traffic',
-    caption: 'ROUTE VIP Car Surf',
-    badge: 'GAMEPLAY',
-  },
-  {
-    src: '/marblinco/clean/roof.webp',
-    alt: 'Marblinco racing through shipping containers in the Coastal Twilight Harbor',
-    caption: 'Coastal Twilight Harbor',
-    badge: 'GAMEPLAY',
-  },
-  {
-    src: '/marblinco/clean/boss.webp',
-    alt: 'Marblinco facing Supervisor Boss Drones at sunset in Golden Hour Downtown',
-    caption: 'Apex Supervisor Boss Drone',
-    badge: 'GAMEPLAY',
-  },
-];
-
 export const ANDRE_GALLERY: GalleryItem[] = [
   {
     src: '/andre/hero.jpg',
@@ -162,8 +187,35 @@ export const ANDRE_GALLERY: GalleryItem[] = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'outbreak',
+    id: 'marblinco',
     index: '01',
+    title: 'Marblinco: Robot Run',
+    shortTitle: 'Marblinco',
+    status: 'Out Now · Free on iPhone',
+    statusTone: 'out',
+    platforms: 'iPhone · 120 FPS Endless Runner',
+    tagline: '4,000 plates. Not one more.',
+    blurb:
+      'Built to wash dishes forever, he escaped the factory instead. Hack traffic, surf ROUTE VIP cars, battle 5-HP Boss Drones, and follow his YouTube vlog.',
+    image: '/marblinco/clean/hero.webp',
+    imageAlt:
+      'Marblinco the runaway robot sprinting through Golden Hour Downtown',
+    imagePosition: 'object-center',
+    thumb: '/marblinco/clean/hero.webp',
+    accentHex: '#FFCE28',
+    primaryCta: {
+      label: 'Play Free on iPhone',
+      href: MARBLINCO_APP_STORE,
+      external: true,
+    },
+    secondaryCta: {
+      label: 'Explore Marblinco',
+      href: '/marblinco',
+    },
+  },
+  {
+    id: 'outbreak',
+    index: '02',
     title: 'Outbreak',
     shortTitle: 'Outbreak',
     status: 'Kickstarter Soon · In Development',
@@ -187,58 +239,6 @@ export const HERO_SLIDES: HeroSlide[] = [
       href: '/outbreak',
     },
   },
-  {
-    id: 'marblinco',
-    index: '02',
-    title: 'Marblinco: Robot Run',
-    shortTitle: 'Marblinco',
-    status: 'Out Now · Free on App Store',
-    statusTone: 'out',
-    platforms: 'iPhone · 60fps Endless Runner',
-    tagline: '4,000 plates. Not one more.',
-    blurb:
-      'Built to wash dishes forever, he escaped the factory instead. Hack traffic, surf VIP rides, battle Apex Boss Drones, and watch his YouTube vlog.',
-    image: '/marblinco/clean/hero.webp',
-    imageAlt:
-      'Marblinco the runaway robot sprinting through a glowing neon city',
-    imagePosition: 'object-[50%_62%]',
-    thumb: '/marblinco/clean/hero.webp',
-    accentHex: '#2EE6FF',
-    primaryCta: {
-      label: 'Play Free on iPhone',
-      href: MARBLINCO_APP_STORE,
-      external: true,
-    },
-    secondaryCta: {
-      label: 'See Marblinco',
-      href: '/marblinco',
-    },
-  },
-  {
-    id: 'andre',
-    index: '03',
-    title: 'Andre: Dimension Shift',
-    shortTitle: 'Andre',
-    status: 'Rebuilding · Waitlist Open',
-    statusTone: 'rebuild',
-    platforms: 'iPhone · iPad · Mac · Action Adventure',
-    tagline: 'A hitman. A city turning to ink.',
-    blurb:
-      'Pulled from the store for a ground-up combat and boss overhaul — featuring The Ink Cistern, The Periscopes, and The Bulwark.',
-    image: '/andre/hero.jpg',
-    imageAlt: 'Andre walking down a rainy noir street at night',
-    imagePosition: 'object-center',
-    thumb: '/andre/hero.jpg',
-    accentHex: '#F4F5F7',
-    primaryCta: {
-      label: 'Join the Waitlist',
-      href: '/andre',
-    },
-    secondaryCta: {
-      label: 'See What’s Coming',
-      href: '/andre',
-    },
-  },
 ];
 
 export const YOUTUBE_CHANNELS = [
@@ -248,8 +248,8 @@ export const YOUTUBE_CHANNELS = [
     href: 'https://www.youtube.com/@Marblinco',
     blurb:
       'The runaway dishwasher from the game vlogging his new life in a 3D loft — with weekly Street Codes hidden in episodes.',
-    image: '/marblinco/clean/boss.webp',
-    imageAlt: 'Marblinco facing drones in the neon city',
+    image: '/marblinco/clean/neon.webp',
+    imageAlt: 'Marblinco sprinting through the Electric Neon District',
     tag: 'GAME UNIVERSE · VLOG',
   },
   {
