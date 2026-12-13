@@ -72,6 +72,17 @@
     .faq details[open] summary::after { content: "−"; color: var(--cyan); }
     .faq details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
     code { background: #1A2340; color: var(--gold); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0 28px; }
+    .short-card { background: var(--surf); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .short-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .short-ep { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
+    .short-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+    .short-card p { color: var(--muted); font-size: 0.9rem; }
+    .short-date { margin-top: auto; padding-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+    .vlog-box { background: linear-gradient(135deg, rgba(230,57,70,0.2), rgba(46,230,255,0.14)); border: 1px solid rgba(255,206,40,0.35); border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .vlog-box h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 2.1rem; margin-bottom: 6px; }
+    .vlog-box p { color: var(--muted); max-width: 560px; font-size: 0.96rem; }
+    .btn-yt { background: linear-gradient(135deg, var(--crimson), #C91E2D); color: #FFF; box-shadow: 0 8px 24px rgba(230,57,70,0.35); }
     footer { border-top: 1px solid var(--border); padding: 32px 0; margin-top: 32px; color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     @media (max-width: 720px) { .nav-links { display: none; } }
   </style>
@@ -123,6 +134,7 @@
       <nav class="nav-links">
         <a href="#ozellikler">Özellikler</a>
         <a href="#galeri">Galeri</a>
+        <a href="#shorts">Kısa Filmler</a>
         <a href="#sss">SSS</a>
         <a href="press.html">Basın Kiti</a>
         <a href="support.html">Destek</a>
@@ -179,6 +191,48 @@
           <img src="/marblinco/shots/3.jpg" alt="Marblinco 5 canlı Apex Boss Drone savaşı" loading="lazy" />
           <figcaption class="shot-cap">5 Canlı Apex Boss Drone Kapışması</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="shorts">
+      <div class="badge" style="margin-bottom: 12px;">Sıfır Seslendirme 3D Fiziksel Komedi • @marblinco</div>
+      <h2 class="section-title">SESSİZ PİXAR TARZI 3D KISA FİLMLER</h2>
+      <p style="color:var(--muted);max-width:660px;">Kaçış arasında Marblinco'nun minik dairesinde insan hayatını denediği, tamamen görsel komediden oluşan 10 saniyelik 3D Shorts serisi. 2. Dalga 19–26 Aralık arası her gün yayında.</p>
+      <div class="shorts-grid">
+        <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+          <span class="short-ep">BÖLÜM 01 • Mutfak</span>
+          <h3>Tost Makinesi Krizi</h3>
+          <p>Tost makinesinin içine fazla yakından baktı. İlk raundu tost kazandı.</p>
+          <span class="short-date">19 Aralık • 21:00 TSİ</span>
+        </a>
+        <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+          <span class="short-ep">BÖLÜM 02 • Espresso</span>
+          <h3>%400 İşlemci Aşırı Hızı</h3>
+          <p>Tek fincan insan kahvesi Marblinco'yu turbo moda sokuyor.</p>
+          <span class="short-date">20 Aralık • 21:00 TSİ</span>
+        </a>
+        <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+          <span class="short-ep">BÖLÜM 03 • Salon</span>
+          <h3>Robot Süpürge Düellosu</h3>
+          <p>Bu evde tek bir robota yer var — yenemiyorsan üstünde sörf yap.</p>
+          <span class="short-date">21 Aralık • 21:00 TSİ</span>
+        </a>
+        <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+          <span class="short-ep">BÖLÜM 04 • Gece 03:00</span>
+          <h3>Buzdolabı Pil Baskını</h3>
+          <p>Gece yarısı buzdolabından taze AA pil aşırırken yakalandı.</p>
+          <span class="short-date">22 Aralık • 21:00 TSİ</span>
+        </a>
+      </div>
+      <div class="vlog-box">
+        <div>
+          <h3>HER GÜN YENİ SHORTS + ÜCRETSİZ SOKAK KODU</h3>
+          <p><strong>@marblinco</strong> YouTube kanalına abone ol ve oyunda <strong>Ayarlar → Sokak Kodu</strong> ekranına <code>YOUTUBE</code> yazarak ücretsiz Elmas ve Araba Hack'i kazan.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn btn-yt" href="https://www.youtube.com/@marblinco?sub_confirmation=1" target="_blank" rel="noopener">YouTube'da Abone Ol</a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=1R4apb8m0_I" target="_blank" rel="noopener">Canlı Bölümü İzle</a>
+        </div>
       </div>
     </section>
 

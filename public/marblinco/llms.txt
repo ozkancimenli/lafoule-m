@@ -7,6 +7,7 @@
 - **Platform:** iOS (iPhone, iOS 15.0+, Free to Play)
 - **App Store:** https://apps.apple.com/app/id6838980223
 - **Official Site:** https://www.ozkancimenli.com/marblinco/
+- **Turkish Site (TR):** https://www.ozkancimenli.com/marblinco/tr.html
 - **Press Kit & Creator Street Codes:** https://www.ozkancimenli.com/marblinco/press.html
 - **YouTube Shorts & 3D Comedy:** https://www.youtube.com/@marblinco
 - **Support & Press:** mailto:ozkancimenliwork@gmail.com
@@ -17,4 +18,7 @@
 - 120 FPS ProMotion + 60 FPS Battery Saver + Color-Blind High-Contrast Laser Mode
 - Apple iCloud CloudSave v2 across devices & Game Center leaderboards
 - 30-day Seasonal Escape Pass (10 tiers), Escape Vault, VIP Club & Weekend 2X Coins live events
+- Risk-vs-Reward difficulty scaling across coins, Boss bounties, Season Pass XP & Escape Crates (E-Z 0.6X, MID 1.0X, HARD 1.5X) with dedicated Game Center leaderboards & 10 achievements
+- Full privacy compliance: Apple PrivacyInfo.xcprivacy, Google UMP CMP 3.1 (EU/UK GDPR & US Privacy), and in-game Analytics consent toggle
+- 9 handcrafted Zero-TTS Silent Pixar 3D Comedy Shorts (Wave 2 daily Dec 19–26 + Wave 3 starting Dec 27) and 6 social carousel packs
 - 10 localized languages (EN, TR, DE, ES, FR, IT, JA, KO, PT, RU, ZH)

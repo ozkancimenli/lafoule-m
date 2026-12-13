@@ -214,6 +214,24 @@
     .faq details[open] summary::after { content: "−"; color: var(--zl-cyan); }
     .faq details p { margin-top: 10px; color: var(--zl-muted); font-size: 0.95rem; }
 
+    /* Zero-TTS Pixar Shorts Showcase */
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0 28px; }
+    .short-card {
+      background: var(--zl-surface); border: 1px solid var(--zl-border);
+      border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .short-card:hover { transform: translateY(-3px); border-color: var(--zl-cyan); }
+    .short-ep { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--zl-cyan); }
+    .short-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+    .short-card p { color: var(--zl-muted); font-size: 0.9rem; }
+    .short-date { margin-top: auto; padding-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--zl-gold); }
+    .btn-yt {
+      background: linear-gradient(135deg, var(--zl-crimson), #C91E2D);
+      color: #FFF;
+      box-shadow: 0 8px 24px rgba(230, 57, 70, 0.35);
+    }
+
     footer {
       border-top: 1px solid var(--zl-border);
       padding: 36px 0; margin-top: 32px;
@@ -277,6 +295,7 @@
         <a href="#zones">3 Zones</a>
         <a href="#liveops">Live-Ops</a>
         <a href="#gallery">Screens</a>
+        <a href="#shorts">Shorts</a>
         <a href="#faq">FAQ</a>
         <a href="press.html">Press Kit</a>
         <a href="support.html">Support</a>
@@ -399,15 +418,47 @@
       </div>
     </section>
 
-    <section id="vlogs">
+    <section id="shorts">
       <div class="container">
+        <span id="vlogs"></span>
+        <div class="badge" style="margin-bottom: 12px;">Zero-TTS 3D Physical Comedy • @marblinco</div>
+        <h2 class="section-title">PIXAR-STYLE SILENT SHORTS</h2>
+        <p class="section-sub">Between factory escapes, Marblinco tries human apartment life with zero AI voiceover — pure physical comedy in 10-second 3D shorts. Wave 2 premieres daily Dec 19–26.</p>
+        <div class="shorts-grid">
+          <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+            <span class="short-ep">EP 01 • Kitchen</span>
+            <h3>The Toaster Incident</h3>
+            <p>He stared straight into the toaster. The toaster won Round 1.</p>
+            <span class="short-date">Premieres Dec 19 • 18:00 UTC</span>
+          </a>
+          <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+            <span class="short-ep">EP 02 • Espresso</span>
+            <h3>400% CPU Overclock</h3>
+            <p>One cup of human espresso sends Marblinco into hyper-speed.</p>
+            <span class="short-date">Premieres Dec 20 • 18:00 UTC</span>
+          </a>
+          <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+            <span class="short-ep">EP 03 • Living Room</span>
+            <h3>Robot vs. Angry Vacuum</h3>
+            <p>There can only be one robot in this loft — if you can't beat it, surf it.</p>
+            <span class="short-date">Premieres Dec 21 • 18:00 UTC</span>
+          </a>
+          <a class="short-card" href="https://www.youtube.com/@marblinco/shorts" target="_blank" rel="noopener">
+            <span class="short-ep">EP 04 • 3 AM Raid</span>
+            <h3>Midnight Battery Snack</h3>
+            <p>Caught raiding the fridge at 3 AM for a fresh AA battery.</p>
+            <span class="short-date">Premieres Dec 22 • 18:00 UTC</span>
+          </a>
+        </div>
         <div class="vlog-box">
           <div>
-            <div class="badge" style="margin-bottom: 12px;">Original Character Series • @marblinco</div>
-            <h2>TRYING EVERYTHING HUMANS DO</h2>
-            <p>When he isn't running from factory security, Marblinco lives in a tiny apartment trying human sleep, cereal (without a mouth), coffee, and job interviews. New episodes every week on YouTube.</p>
+            <h2>SUBSCRIBE FOR DAILY SHORTS + FREE IN-GAME CODE</h2>
+            <p>Watch our live <strong>@marblinco</strong> channel and enter Street Code <code>YOUTUBE</code> in Settings to claim free Gems &amp; Car Hacks.</p>
           </div>
-          <a class="btn btn-primary" href="https://www.youtube.com/@marblinco" target="_blank" rel="noopener">Subscribe on YouTube</a>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-yt" href="https://www.youtube.com/@marblinco?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to @marblinco</a>
+            <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=1R4apb8m0_I" target="_blank" rel="noopener">Watch Live Episode</a>
+          </div>
         </div>
       </div>
     </section>

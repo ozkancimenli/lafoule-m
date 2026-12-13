@@ -1,35 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marblinco: Robot Run — Support</title>
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; line-height: 1.65; background: #07080B; color: #E2E7F0; }
-  h1 { font-size: 32px; margin-bottom: 4px; color: #F4F5F7; }
-  h2 { font-size: 20px; margin-top: 30px; color: #FFCE28; }
-  a { color: #2EE6FF; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marblinco: Robot Run — Official Player Support &amp; FAQ</title>
+  <meta name="description" content="Official iOS support and troubleshooting for Marblinco: Robot Run — Apple iCloud CloudSave v2 sync, Restore Purchases, Creator Street Codes, 60/120 FPS Battery Saver, and Color-Blind Mode." />
+  <link rel="canonical" href="https://www.ozkancimenli.com/marblinco/support.html" />
+  <meta property="og:title" content="Marblinco: Robot Run — Player Support &amp; FAQ" />
+  <meta property="og:description" content="iCloud CloudSave v2 recovery, Restore Purchases, Creator Street Codes, and accessibility help for Marblinco: Robot Run on iPhone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ozkancimenli.com/marblinco/support.html" />
+  <meta property="og:image" content="https://www.ozkancimenli.com/marblinco/og-card.png" />
+  <meta name="theme-color" content="#0B0F1E" />
+  <style>
+    :root {
+      --bg: #0B0F1E; --surf: #12182D; --cyan: #2EE6FF; --gold: #FFCE28;
+      --crimson: #E63946; --text: #F4F7FF; --muted: #9BA8C7; --border: rgba(46, 230, 255, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      padding: 40px 20px 80px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surf); border: 1px solid rgba(46,230,255,0.35);
+      color: var(--cyan); padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--crimson); }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 900; margin-bottom: 10px; }
+    h1 span { color: var(--gold); }
+    p.lead { color: var(--muted); margin-bottom: 24px; font-size: 1.05rem; }
+    .faq { display: grid; gap: 12px; margin-top: 16px; }
+    details {
+      background: var(--surf); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px;
+    }
+    details[open] { border-color: rgba(46, 230, 255, 0.45); }
+    summary {
+      cursor: pointer; font-weight: 700; font-size: 1.02rem; color: var(--text);
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; font-weight: 800; }
+    details[open] summary::after { content: "−"; color: var(--cyan); }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.96rem; }
+    code { background: #1A2340; color: var(--gold); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contact {
+      margin-top: 32px; background: var(--surf); border: 1px solid rgba(255,206,40,0.35);
+      border-radius: 16px; padding: 22px;
+    }
+    .contact h2 { font-size: 1.25rem; color: var(--gold); margin-bottom: 8px; }
+    .contact p { color: var(--muted); font-size: 0.96rem; }
+    .nav-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I sync or recover my Marblinco progress with Apple iCloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marblinco: Robot Run includes Apple iCloud CloudSave v2. Ensure iCloud Drive is enabled for your Apple ID in iOS Settings, then open Settings inside Marblinco to check your iCloud Sync badge and tap SYNC NOW to merge your coins, gems, hats, paints, and high scores."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I bought No-Ads or a pack, how do I restore purchases?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the in-game Shop and tap Restore Purchases while signed into the same Apple ID used for the purchase. For Apple billing refunds, visit reportaproblem.apple.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why isn't my Creator Street Code working?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Settings -> Street Code and enter YOUTUBE, TIKTOK, or INSTA in uppercase without extra spaces. Each Street Code can be redeemed once per account."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get more Car Hacks to defeat Boss Drones?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Collect glowing EMP Hack Chips directly on the road (free chips also drop in the center lane during Boss fights), claim Daily Mission Chests and Login Streaks, or upgrade with coins in the Shop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Marblinco support 60/120 FPS Battery Saver and Color-Blind Mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Open Settings on the Home screen to toggle Battery Saver (locks 60 FPS and reduces thermal load) or Color-Blind Laser Mode (switches red laser warnings and beams to high-contrast gold and cyan)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do E-Z (0.6X), MID (1X), and HARD (1.5X) difficulty rewards work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Higher risk pays higher rewards: E-Z pays 0.6X for relaxed practice, MID pays standard 1.0X, and HARD pays 1.5X across road coins, Boss bounties, EMP Hacks, Milestones, Season Pass XP, and Escape Crates — stacking with Weekend 2X Coins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I manage GDPR / Ad Privacy preferences (EU, UK, and US)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Marblinco uses Google User Messaging Platform (UMP 3.1). Players in the EEA, UK, or regulated US states can update ad consent anytime via Settings -> AD PRIVACY, and all players can toggle gameplay analytics via Settings -> ANALYTICS."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<h1>Marblinco: Robot Run — Support</h1>
-<p>Marblinco: Robot Run is an endless runner for iPhone about a robot who escaped a factory. If something isn't working, these answers usually help.</p>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span> Player Support · Zeroline Studio</div>
+    <h1>Marblinco: <span>Support &amp; FAQ</span></h1>
+    <p class="lead">Troubleshooting for Apple iCloud CloudSave v2, Restore Purchases, Creator Street Codes, and accessibility settings on iPhone.</p>
 
-<h2>I bought something but didn't get it</h2>
-<p>Open the Shop and tap <strong>Restore Purchases</strong> while signed into the same Apple ID used to buy. If it still doesn't appear, email us below with the purchase date.</p>
+    <div class="faq">
+      <details open>
+        <summary>How do I sync or recover my progress with Apple iCloud?</summary>
+        <p>Marblinco: Robot Run uses <strong>Apple iCloud CloudSave v2</strong> to automatically back up your high score, coins, gems, hats, paints, upgrades, and Season Pass progress. Make sure you are signed into your Apple ID with iCloud enabled, then open <strong>Settings</strong> in-game and tap <strong>SYNC NOW</strong> to force an immediate cloud merge.</p>
+      </details>
 
-<h2>How do I get more hacks &amp; Street Codes?</h2>
-<p>Pick up chips on the road, open daily mission chests, keep your login streak, redeem weekly YouTube Street Codes from <a href="https://www.youtube.com/@Marblinco">@Marblinco</a> inside Settings, or unlock packs in the Shop.</p>
+      <details>
+        <summary>I bought No-Ads or a pack and didn&apos;t receive it</summary>
+        <p>Open the in-game <strong>Shop</strong> and tap <strong>Restore Purchases</strong> while signed into the same Apple ID used for the purchase. Purchases are processed by Apple; if you need a billing refund, visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> or email us with your purchase date.</p>
+      </details>
 
-<h2>Where is my progress saved?</h2>
-<p>Progress is saved locally on your device and synced automatically when Apple iCloud is enabled for your Apple Account. You can also tap the iCloud sync button on the home screen to force an immediate sync.</p>
+      <details>
+        <summary>My Creator Street Code (YOUTUBE / TIKTOK / INSTA) isn&apos;t redeeming</summary>
+        <p>Open <strong>Settings → Street Code</strong> from the Home screen and type <code>YOUTUBE</code>, <code>TIKTOK</code>, or <code>INSTA</code> without leading/trailing spaces. Each platform code can be claimed once per save profile.</p>
+      </details>
 
-<h2>Refunds</h2>
-<p>Purchases are processed exclusively by Apple. Request a refund directly at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+      <details>
+        <summary>How do I get more EMP Car Hacks for Boss Drones?</summary>
+        <p>Pick up glowing Hack Chips on the street (free chips also spawn in the center lane during Boss encounters), open Daily Mission Chests, claim your 7-Day Login Streak, or stock up with coins in the Shop.</p>
+      </details>
 
-<h2>Contact</h2>
-<p>Email: <a href="mailto:cimenliozkan1@gmail.com">cimenliozkan1@gmail.com</a> (include your iPhone model and iOS version; typical reply within 2 business days).</p>
+      <details>
+        <summary>How do I enable Battery Saver (60 FPS) or Color-Blind Laser Mode?</summary>
+        <p>Tap the gear icon on the Home screen to open <strong>Settings</strong>. Toggle <strong>Battery Saver</strong> to cap framerate at 60 FPS for cooler long sessions, or enable <strong>Color-Blind Mode</strong> to switch red orbital lasers to high-contrast gold &amp; cyan.</p>
+      </details>
 
-<p><a href="/marblinco/privacy">Privacy Policy</a> · <a href="/marblinco">Back to Marblinco</a></p>
+      <details>
+        <summary>How do E-Z (0.6X), MID (1X), and HARD (1.5X) Risk-Reward multipliers work?</summary>
+        <p>Every difficulty scales your payout: <strong>E-Z (0.6X)</strong> gives a relaxed training pace, <strong>MID (1.0X)</strong> pays standard rewards, and <strong>HARD (1.5X)</strong> boosts road coins, Boss bounties, EMP Hacks, Milestones, Season Pass XP, and Escape Crate progress by <strong>+50%</strong> (stacking with Weekend 2X Coins).</p>
+      </details>
+
+      <details>
+        <summary>How do I change my EU/UK GDPR or US Ad Privacy preferences?</summary>
+        <p>Marblinco integrates <strong>Google UMP CMP 3.1</strong>. If you are in the EEA, UK, or a regulated US state, open <strong>Settings → AD PRIVACY</strong> anytime to review or change your ad consent choices. You can also toggle telemetry anytime via <strong>Settings → ANALYTICS</strong>.</p>
+      </details>
+    </div>
+
+    <div class="contact">
+      <h2>Still need help? Contact us directly</h2>
+      <p>Email: <a href="mailto:support@ozkancimenli.com">support@ozkancimenli.com</a> &bull; Include your iPhone model and app version (shown at the bottom of Settings). We typically reply within 2 business days.</p>
+    </div>
+
+    <nav class="nav-links">
+      <a href="/marblinco/">Official Game Hub</a>
+      <a href="/marblinco/tr.html">Türkçe Sayfa (TR)</a>
+      <a href="/marblinco/press.html">Press Kit</a>
+      <a href="/marblinco/privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
 </body>
 </html>
