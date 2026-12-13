@@ -6,14 +6,17 @@ const APP_STORE =
 
 export const metadata = {
   title: 'Marblinco: Robot Run | Free on the App Store',
-  alternates: { canonical: '/marblinco' },
+  alternates: {
+    canonical: '/marblinco',
+    languages: { en: '/marblinco', tr: '/marblinco/tr.html' },
+  },
   description:
-    '4,000 plates. Not one more. Escape a robot factory, hack cars, surf ROUTE VIP rides, dodge orbital lasers, and watch Marblinco try human life in his apartment. Free on iPhone.',
+    '4,000 plates. Not one more. Escape a robot factory, hack cars, surf ROUTE VIP rides, battle 5-HP Apex Boss Drones, and enjoy Weekend 2X Coins. Free on iPhone.',
   openGraph: {
     title: 'Marblinco: Robot Run — Out Now on iPhone',
     description:
-      'He quit washing dishes, escaped a robot factory, and started a vlog. Free on the App Store.',
-    images: ['/marblinco/shots/1.jpg'],
+      'He quit washing dishes, escaped a robot factory, and started a silent 3D loft series. Free on the App Store.',
+    images: ['/marblinco/og-card.png'],
   },
 };
 
@@ -33,14 +36,14 @@ const features = [
     body: 'Sprint from Golden Hour Downtown through the Electric Neon District to the Coastal Twilight Harbor, with escalating laps and dynamic weather.',
   },
   {
-    tag: '02 · HACK',
-    title: 'Hack Cars & Fight Bosses',
-    body: 'Tap glowing traffic to hack cars out of your lane, dodge orbital laser sweeps, and take down rogue security drones.',
+    tag: '02 · HACK & BOSS',
+    title: 'Hack Cars & 5-HP Apex Boss',
+    body: 'Chain EMP car hacks, trigger 10x Fever Mode, dodge orbital lasers, and defeat 5-HP Apex Interceptor Boss Drones in slow-mo.',
   },
   {
-    tag: '03 · PROGRESS',
-    title: 'iCloud Save & World Ranking',
-    body: 'Your coins, upgrades, and custom robot looks stay synced with Apple iCloud. Compete globally on Game Center leaderboards.',
+    tag: '03 · LIVE-OPS',
+    title: 'Season Pass, Weekend 2X & iCloud',
+    body: 'Climb the 30-day Escape Pass, earn automatic Weekend 2X Coins every Sat–Sun UTC, and sync across iPhones with Apple iCloud.',
   },
   {
     tag: '04 · VLOG',
@@ -134,9 +137,23 @@ export default function MarblincoPage() {
 
         <div className='mt-10 pt-6 border-t border-[#2EE6FF]/15 flex flex-wrap items-center justify-between gap-4 text-sm text-[#9BA8C7]'>
           <p>
-            Available in 11 languages · Apple iCloud &amp; Game Center ready
+            Available in 12 Store locales · Apple iCloud &amp; Game Center ready
           </p>
           <p>
+            <a
+              href='/marblinco/press.html'
+              className='text-[#FFCE28] hover:underline underline-offset-2 font-semibold'
+            >
+              Press Kit
+            </a>
+            {' · '}
+            <a
+              href='/marblinco/tr.html'
+              className='text-[#2EE6FF] hover:underline underline-offset-2 font-semibold'
+            >
+              Türkçe
+            </a>
+            {' · '}
             <Link
               href='/marblinco/support'
               className='text-[#2EE6FF] hover:underline underline-offset-2'

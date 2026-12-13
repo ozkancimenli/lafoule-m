@@ -1,0 +1,20 @@
+# Marblinco: Robot Run
+
+> Official iOS endless runner and 3D character comedy universe by Özkan Çimenli (Zeroline Studio).
+
+## Overview
+- **Title:** Marblinco: Robot Run
+- **Platform:** iOS (iPhone, iOS 15.0+, Free to Play)
+- **App Store:** https://apps.apple.com/app/id6838980223
+- **Official Site:** https://www.ozkancimenli.com/marblinco/
+- **Press Kit & Creator Street Codes:** https://www.ozkancimenli.com/marblinco/press.html
+- **YouTube Shorts & 3D Comedy:** https://www.youtube.com/@marblinco
+- **Support & Press:** mailto:ozkancimenliwork@gmail.com
+
+## Key Features
+- 3 handcrafted escape zones: Golden Hour Downtown, Electric Neon District, Coastal Twilight Harbor
+- Tap-to-Hack EMP car combat & 5-HP Apex Interceptor Boss Drone encounters past 1,500m
+- 120 FPS ProMotion + 60 FPS Battery Saver + Color-Blind High-Contrast Laser Mode
+- Apple iCloud CloudSave v2 across devices & Game Center leaderboards
+- 30-day Seasonal Escape Pass (10 tiers), Escape Vault, VIP Club & Weekend 2X Coins live events
+- 10 localized languages (EN, TR, DE, ES, FR, IT, JA, KO, PT, RU, ZH)

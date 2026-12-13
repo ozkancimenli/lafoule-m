@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marblinco: Robot Run — Official iOS Game &amp; Character Hub</title>
+  <meta name="description" content="4,000 plates. Not one more. Escape a robot factory, surf ROUTE VIP cars, dodge orbital lasers, and watch Marblinco try human life in his tiny apartment. Free on iPhone." />
+  <meta property="og:title" content="Marblinco: Robot Run — Out Now on iOS" />
+  <meta property="og:description" content="4,000 plates. Not one more. Hack cars, fry 5-HP Boss Drones, and play free on iPhone (120 FPS + iCloud Sync)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ozkancimenli.com/marblinco/" />
+  <meta property="og:image" content="https://www.ozkancimenli.com/marblinco/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Marblinco: Robot Run — Free on iPhone" />
+  <meta name="twitter:description" content="4,000 plates. Not one more. Play free on the App Store." />
+  <meta name="twitter:image" content="https://www.ozkancimenli.com/marblinco/og-card.png" />
+  <link rel="canonical" href="https://www.ozkancimenli.com/marblinco/" />
+  <link rel="alternate" hreflang="en" href="https://www.ozkancimenli.com/marblinco/" />
+  <link rel="alternate" hreflang="tr" href="https://www.ozkancimenli.com/marblinco/tr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ozkancimenli.com/marblinco/" />
+  <meta name="theme-color" content="#0B0F1E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["MobileApplication", "VideoGame"],
+    "name": "Marblinco: Robot Run",
+    "alternateName": "Marblinco",
+    "applicationCategory": "GameApplication",
+    "genre": ["Endless Runner", "Arcade", "Action"],
+    "operatingSystem": "iOS 15.0+",
+    "url": "https://www.ozkancimenli.com/marblinco/",
+    "downloadUrl": "https://apps.apple.com/app/id6838980223",
+    "image": "https://www.ozkancimenli.com/marblinco/og-card.png",
+    "description": "4,000 plates. Not one more. Escape a robot factory across 3 neon zones, hack oncoming cars, battle 5-HP Apex Boss Drones, and sync progress with Apple iCloud at 120 FPS.",
+    "author": { "@type": "Person", "name": "Özkan Çimenli" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "ratingCount": "2" },
+    "sameAs": [
+      "https://apps.apple.com/app/id6838980223",
+      "https://www.youtube.com/@marblinco"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --zl-bg: #0B0F1E;
+      --zl-surface: #12182D;
+      --zl-surface-2: #19223E;
+      --zl-cyan: #2EE6FF;
+      --zl-gold: #FFCE28;
+      --zl-crimson: #E63946;
+      --zl-text: #F4F7FF;
+      --zl-muted: #9BA8C7;
+      --zl-border: rgba(46, 230, 255, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(46, 230, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 12%, rgba(230, 57, 70, 0.16), transparent 40%),
+                  var(--zl-bg);
+      color: var(--zl-text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 30, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--zl-border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.75rem; font-weight: 900; letter-spacing: 0.04em;
+    }
+    .brand-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--zl-crimson);
+      box-shadow: 0 0 14px var(--zl-crimson), 0 0 26px rgba(230,57,70,0.6);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; color: var(--zl-muted); }
+    .nav-links a:hover { color: var(--zl-cyan); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--zl-gold), #FFA800);
+      color: #0B0F1E;
+      box-shadow: 0 8px 26px rgba(255, 206, 40, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(46, 230, 255, 0.1);
+      border: 1px solid rgba(46, 230, 255, 0.45);
+      color: var(--zl-cyan);
+    }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(46, 230, 255, 0.12); border: 1px solid rgba(46, 230, 255, 0.35);
+      color: var(--zl-cyan); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      font-weight: 900; line-height: 0.98; letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    h1 span { color: var(--zl-gold); }
+    .hero p {
+      max-width: 660px; margin: 0 auto 32px;
+      font-size: 1.12rem; color: var(--zl-muted);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 44px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; max-width: 780px; margin: 0 auto;
+    }
+    .stat {
+      background: var(--zl-surface); border: 1px solid var(--zl-border);
+      border-radius: 16px; padding: 18px;
+    }
+    .stat strong {
+      display: block; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; color: var(--zl-cyan); line-height: 1.1;
+    }
+    .stat span { font-size: 0.84rem; color: var(--zl-muted); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+      margin-bottom: 10px; letter-spacing: 0.02em;
+    }
+    .section-sub { color: var(--zl-muted); margin-bottom: 32px; max-width: 640px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: linear-gradient(180deg, var(--zl-surface), var(--zl-surface-2));
+      border: 1px solid var(--zl-border); border-radius: 20px; padding: 26px;
+    }
+    .card-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--zl-gold); margin-bottom: 10px;
+    }
+    .card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.65rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .card p { color: var(--zl-muted); font-size: 0.95rem; }
+
+    /* Vlog Banner */
+    .vlog-box {
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.2), rgba(46, 230, 255, 0.14));
+      border: 1px solid rgba(255, 206, 40, 0.35);
+      border-radius: 24px; padding: 40px 32px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .vlog-box h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 2.5rem; margin-bottom: 8px; }
+    .vlog-box p { color: var(--zl-muted); max-width: 580px; }
+
+    /* Press Fact Sheet */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .fact {
+      background: var(--zl-surface); border: 1px solid var(--zl-border);
+      border-radius: 14px; padding: 18px;
+    }
+    .fact dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--zl-cyan); margin-bottom: 4px; }
+    .fact dd { font-weight: 600; font-size: 0.96rem; }
+
+    /* App Store Screenshot Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .shot-card {
+      background: var(--zl-surface); border: 1px solid var(--zl-border);
+      border-radius: 20px; overflow: hidden; padding: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--zl-cyan); }
+    .shot-card img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .shot-cap { margin-top: 10px; font-size: 0.86rem; color: var(--zl-muted); text-align: center; font-weight: 600; }
+
+    /* Accessible Zero-JS FAQ Accordion */
+    .faq { display: grid; gap: 12px; max-width: 820px; }
+    .faq details {
+      background: var(--zl-surface); border: 1px solid var(--zl-border);
+      border-radius: 14px; padding: 16px 20px;
+    }
+    .faq details[open] { border-color: rgba(46, 230, 255, 0.45); }
+    .faq summary {
+      cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--zl-text);
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq summary::after { content: "+"; color: var(--zl-gold); font-size: 1.3rem; font-weight: 800; }
+    .faq details[open] summary::after { content: "−"; color: var(--zl-cyan); }
+    .faq details p { margin-top: 10px; color: var(--zl-muted); font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--zl-border);
+      padding: 36px 0; margin-top: 32px;
+      color: var(--zl-muted); font-size: 0.88rem;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--zl-cyan); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 40px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Marblinco: Robot Run free to play on iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Marblinco: Robot Run is 100% free to download and play on iPhone (iOS 15+) with fair 0-paywall progression, optional cosmetic/gem packs, and an optional No-Ads upgrade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my progress sync across iPhones with Apple iCloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. iCloud CloudSave v2 automatically syncs your high score, coins, gems, unlocked hats, paints, upgrades, and Season Pass progress across all your iOS devices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do Weekend 2X Coins and the Seasonal Escape Pass work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every Saturday and Sunday UTC automatically activates Weekend 2X Coins, stacking with Fever Mode and Lap multipliers. Every run also earns Escape Pass XP toward 10 tiers of Free and Premium rewards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I redeem Creator Street Codes like YOUTUBE, TIKTOK, or INSTA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Settings from the Home screen, tap Street Code, and enter YOUTUBE, TIKTOK, or INSTA to claim free Gems, Car Hacks, and exclusive crew rewards."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="brand-dot"></span>MARBLINCO</a>
+      <nav class="nav-links">
+        <a href="#zones">3 Zones</a>
+        <a href="#liveops">Live-Ops</a>
+        <a href="#gallery">Screens</a>
+        <a href="#faq">FAQ</a>
+        <a href="press.html">Press Kit</a>
+        <a href="support.html">Support</a>
+        <a href="tr.html" style="color:var(--zl-gold);font-weight:700;">TR</a>
+      </nav>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6838980223" target="_blank" rel="noopener">Download on iOS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Live on iPhone • Free to Play • Weekend 2X Coins</div>
+        <h1>4,000 PLATES.<br /><span>NOT ONE MORE.</span></h1>
+        <p>Meet Marblinco — the factory dishwasher robot who finally quit his job. Sprint through 3 handcrafted zones, surf ROUTE VIP cars, chain EMP hacks against 5-HP Apex Boss Drones, and climb the 30-day Escape Pass.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6838980223" target="_blank" rel="noopener">Play Free on App Store</a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/@marblinco" target="_blank" rel="noopener">Watch @marblinco Shorts</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>120 FPS</strong><span>ProMotion &amp; Battery Saver</span></div>
+          <div class="stat"><strong>iCLOUD SYNC</strong><span>Seamless Apple Cloud Save</span></div>
+          <div class="stat"><strong>APEX BOSS</strong><span>5-HP Endgame Drone Battles</span></div>
+          <div class="stat"><strong>10 LANGS</strong><span>+ Color-Blind Laser Mode</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zones">
+      <div class="container">
+        <h2 class="section-title">THREE HANDCRAFTED ESCAPE ZONES</h2>
+        <p class="section-sub">Every run escalates from warm Golden Hour streets into electric Neon lasers and coastal twilight boss encounters.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Zone 01 • Sunset</span>
+            <h3>Golden Hour Downtown</h3>
+            <p>Burst straight out of the factory, weave past traffic, hack oncoming cars to clear the lane, and chain high-speed near-miss combos.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Zone 02 • Cyberpunk</span>
+            <h3>Electric Neon District</h3>
+            <p>Dodge orbital laser grids, leap onto bus ramps, and hitch a rooftop ride on a ROUTE VIP car while security drones lock on.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Zone 03 • Showdown</span>
+            <h3>Coastal Twilight Harbor</h3>
+            <p>Face the Supervisor Drone boss in an EMP showdown, crack open Escape Crates, and unlock custom helmets, capes, and metallic paints.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="liveops">
+      <div class="container">
+        <h2 class="section-title">LIVE-OPS &amp; AAA PROGRESSION</h2>
+        <p class="section-sub">Built for daily replayability with fair 0-paywall progression, global Game Center leaderboards, and live weekend events.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">30-Day Pass</span>
+            <h3>Seasonal Escape Pass</h3>
+            <p>Earn Pass XP every run from distance, EMP hacks, and boss takedowns to unlock 10 tiers of Free and 3X Premium rewards.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Weekend Live Event</span>
+            <h3>Weekend 2X Coins</h3>
+            <p>Every Saturday and Sunday UTC pays double coins automatically, stacking with Fever Mode, Lap multipliers, and your Escape Vault.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Accessibility &amp; Sync</span>
+            <h3>iCloud + Color-Blind Mode</h3>
+            <p>Keep every hat, paint, and high score synced across iPhones via Apple iCloud, with Okabe-Ito high-contrast lasers and 60/120 FPS toggle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">IN-GAME SCREENSHOTS</h2>
+        <p class="section-sub">Captured natively at 1320×2868 on iPhone — crisp 60/120 FPS lighting, EMP car hacks, and zero visual clutter.</p>
+        <div class="gallery">
+          <figure class="shot-card">
+            <img src="/marblinco/shots/1.jpg" alt="Marblinco sprinting through Golden Hour Downtown" loading="lazy" />
+            <figcaption class="shot-cap">Golden Hour Escape &amp; Near-Miss Combos</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/marblinco/shots/2.jpg" alt="Marblinco hacking oncoming traffic in Electric Neon District" loading="lazy" />
+            <figcaption class="shot-cap">EMP Car Hacks &amp; Fever Mode x10</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/marblinco/shots/3.jpg" alt="Marblinco facing the Supervisor Boss Drone" loading="lazy" />
+            <figcaption class="shot-cap">5-HP Apex Boss Drone Showdown</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+        <p class="section-sub">Quick answers for new runners, iCloud sync, and Creator Street Codes.</p>
+        <div class="faq">
+          <details open>
+            <summary>Is Marblinco: Robot Run free to play on iPhone?</summary>
+            <p>Yes! Download free on iPhone (iOS 15+) with fair 0-paywall progression, optional cosmetic/gem packs, and an optional No-Ads upgrade.</p>
+          </details>
+          <details>
+            <summary>Does my progress sync across iPhones with Apple iCloud?</summary>
+            <p>Yes. Built-in iCloud CloudSave v2 automatically syncs your high score, coins, gems, unlocked hats, capes, paints, and Season Pass progress across your Apple devices.</p>
+          </details>
+          <details>
+            <summary>How do Weekend 2X Coins &amp; the Seasonal Escape Pass work?</summary>
+            <p>Every Saturday and Sunday UTC activates Weekend 2X Coins automatically, stacking with Fever Mode and Lap multipliers. Every run also earns Pass XP toward 10 reward tiers.</p>
+          </details>
+          <details>
+            <summary>How do I redeem Creator Street Codes (YOUTUBE, TIKTOK, INSTA)?</summary>
+            <p>Open <strong>Settings → Street Code</strong> from the Home screen and type <code>YOUTUBE</code>, <code>TIKTOK</code>, or <code>INSTA</code> to unlock free Gems, Car Hacks, and exclusive crew rewards.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="vlogs">
+      <div class="container">
+        <div class="vlog-box">
+          <div>
+            <div class="badge" style="margin-bottom: 12px;">Original Character Series • @marblinco</div>
+            <h2>TRYING EVERYTHING HUMANS DO</h2>
+            <p>When he isn't running from factory security, Marblinco lives in a tiny apartment trying human sleep, cereal (without a mouth), coffee, and job interviews. New episodes every week on YouTube.</p>
+          </div>
+          <a class="btn btn-primary" href="https://www.youtube.com/@marblinco" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="press">
+      <div class="container">
+        <h2 class="section-title">PRESS &amp; CREATOR FACT SHEET</h2>
+        <p class="section-sub">Covering iOS indie games or character animation? Grab our full <a href="press.html" style="color:var(--zl-cyan);text-decoration:underline;">Press Kit &amp; Creator Street Code Program</a>.</p>
+        <dl class="facts">
+          <div class="fact"><dt>Title</dt><dd>Marblinco: Robot Run</dd></div>
+          <div class="fact"><dt>Developer</dt><dd>Özkan Çimenli (Independent)</dd></div>
+          <div class="fact"><dt>Platform</dt><dd>iPhone (iOS 15.0+, Free w/ optional IAP)</dd></div>
+          <div class="fact"><dt>App Store ID</dt><dd><a href="https://apps.apple.com/app/id6838980223" style="color:var(--zl-gold)">id6838980223</a></dd></div>
+          <div class="fact"><dt>Official Channel</dt><dd><a href="https://www.youtube.com/@marblinco" style="color:var(--zl-cyan)">youtube.com/@marblinco</a></dd></div>
+          <div class="fact"><dt>Press &amp; Support</dt><dd><a href="mailto:ozkancimenliwork@gmail.com" style="color:var(--zl-cyan)">ozkancimenliwork@gmail.com</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; 2026 Özkan Çimenli &bull; Built with Zeroline Studio Signature Palette</span>
+      <div class="footer-links">
+        <a href="press.html">Press Kit</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="https://apps.apple.com/app/id6838980223" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

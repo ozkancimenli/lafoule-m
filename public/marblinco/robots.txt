@@ -1,0 +1,23 @@
+# Marblinco: Robot Run — Search & AI Crawler Access Policy
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.ozkancimenli.com/marblinco/sitemap.xml
