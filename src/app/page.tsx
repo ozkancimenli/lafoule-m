@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getAllBlogs, BlogPost } from '../lib/blog';
+import MoreProjects from '../components/Studio/MoreProjects';
 import HeroStage from '../components/Home/HeroStage';
 import LaunchAlertForm from '../components/Studio/LaunchAlertForm';
 import {
@@ -163,6 +164,9 @@ export default function Home(): JSX.Element {
         </div>
       </section>
 
+      <div className='w-full max-w-7xl px-5 sm:px-8 pb-16'>
+        <MoreProjects />
+      </div>
       {/* 3. Zeroline Universe Portal Banner */}
       <section className='w-full max-w-7xl mx-auto px-5 sm:px-8 pb-16'>
         <div className='relative rounded-3xl overflow-hidden border border-[#2EE6FF]/30 bg-[#0E1016]'>

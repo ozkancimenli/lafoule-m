@@ -1,3 +1,4 @@
+import MoreProjects from '../../../components/Studio/MoreProjects';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AppleIcon, ArrowUpRightIcon } from '../../../components/Icons';
@@ -8,10 +9,10 @@ import {
 } from '../../../data/studio';
 
 export const metadata = {
-  title: 'Games | Marblinco: Robot Run & Outbreak',
+  title: 'Games | Marblinco, Dead Drop & Outbreak',
   alternates: { canonical: '/games' },
   description:
-    'Playable iPhone and Mac games built by Ozkan Cimenli: Marblinco: Robot Run (out now on App Store) and Outbreak: Ashford (4-player co-op FPS coming to Kickstarter).',
+    'Play Marblinco and Dead Drop on the App Store and follow development of Outbreak: Ashford.',
 };
 
 export default function GamesPage() {
@@ -29,9 +30,8 @@ export default function GamesPage() {
             Games
           </h1>
           <p className='mt-4 text-base sm:text-lg text-[#96A0B5] leading-relaxed'>
-            Built natively for Apple Silicon on one Mac Studio &mdash; starting
-            with a 120 FPS neon runner live on iPhone and a 4-player co-op
-            zombie FPS heading to Kickstarter.
+            Play Marblinco and Dead Drop today. Follow Outbreak: Ashford as it
+            heads to Kickstarter.
           </p>
         </header>
 
@@ -192,6 +192,7 @@ export default function GamesPage() {
           </div>
         </section>
 
+        <MoreProjects gameOnly />
         {/* Zeroline Universe Banner */}
         <section className='rounded-3xl border border-[#2EE6FF]/25 bg-[#0E1016] studio-grid-bg p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6'>
           <div>

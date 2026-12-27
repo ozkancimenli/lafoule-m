@@ -15,9 +15,9 @@ const AboutCoverSection = () => {
           <p className='mt-6 text-base sm:text-lg text-[#C4CCDC] leading-relaxed'>
             I&apos;m Ozkan Cimenli. I studied software engineering, spent years
             shipping web apps, and now I run a solo game studio building 3D
-            games for iPhone and Mac. Marblinco: Robot Run is live on the App
-            Store, and Outbreak &mdash; a 4-player co-op zombie shooter &mdash;
-            is heading to Kickstarter next.
+            games for iPhone and Mac. Marblinco and Dead Drop are on the App
+            Store. I also make animated shorts with Pip and build Groombell for
+            pet owners here in Dallas–Fort Worth.
           </p>
           <p className='mt-4 text-base sm:text-lg text-[#96A0B5] leading-relaxed'>
             I work mostly alone and use AI tools openly: code assistants,

@@ -1,9 +1,9 @@
 const siteMetadata = {
-  title: 'Ozkan Cimenli | Marblinco: Robot Run & Outbreak',
+  title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
   author: 'Ozkan Cimenli',
   headerTitle: 'Ozkan Cimenli',
   description:
-    'Solo game studio crafting Marblinco: Robot Run (out now, free on iPhone) and Outbreak (4-player co-op zombie FPS coming to Kickstarter).',
+    'Games, animated shorts and apps by Ozkan Cimenli. Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
   language: 'en-us',
   theme: 'dark',
   siteUrl: 'https://www.ozkancimenli.com',
@@ -31,16 +31,16 @@ const siteMetadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.ozkancimenli.com',
-    title: 'Ozkan Cimenli | Marblinco: Robot Run & Outbreak',
+    title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
     description:
-      'Marblinco: Robot Run (out now on iPhone) and Outbreak (4-player co-op zombie shooter coming to Kickstarter).',
+      'Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
     siteName: 'Ozkan Cimenli',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ozkan Cimenli | Marblinco: Robot Run & Outbreak',
+    title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
     description:
-      'Marblinco: Robot Run (out now on iPhone) and Outbreak (4-player co-op zombie shooter coming to Kickstarter).',
+      'Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
     creator: '@cimenliozkan1',
   },
 };

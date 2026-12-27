@@ -254,13 +254,13 @@ export const YOUTUBE_CHANNELS = [
   },
   {
     handle: '@ozkaninthehouse',
-    title: 'Blender Optical-Illusion Shorts',
+    title: 'Behind the Games',
     href: 'https://www.youtube.com/@ozkaninthehouse',
     blurb:
-      'Forced-perspective and anamorphic 3D illusions built scene by scene in Blender with local AI tooling.',
-    image: '/blogs/how-i-build-optical-illusion-shorts.jpg',
-    imageAlt: 'Blender 3D optical illusion scene',
-    tag: 'BLENDER 3D · SHORTS',
+      'Why does one car give my robot a ride? I share the little decisions behind my games, one scene at a time.',
+    image: '/cast/dead-drop.png',
+    imageAlt: 'Magellan and his drone',
+    tag: 'GAME DEV · SHORTS',
   },
 ];
 

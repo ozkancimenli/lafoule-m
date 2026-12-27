@@ -71,6 +71,16 @@ describe('Home Page', () => {
         name: /Outbreak: Ashford/i,
       })
     ).toBeInTheDocument();
+    for (const [name, href] of [
+      [
+        /Dead Drop/i,
+        'https://apps.apple.com/us/app/dead-drop-magellans-show/id6847057058',
+      ],
+      [/Pip Off Course/i, 'https://www.youtube.com/@PipOffCourse'],
+      [/Explore Groombell/i, 'https://groombell.com'],
+    ] as const) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
     expect(container.textContent).not.toMatch(/Andre: Dimension Shift/i);
   });
 
