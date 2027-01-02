@@ -24,7 +24,7 @@ export default function CreatorHero() {
               <span className={styles.tileCaption}><span>WORLD BUILDING · CONCEPT ART</span><strong>Ventura</strong><span aria-hidden="true">↗</span></span>
             </Link>
             <a href="https://groombell.com" className={styles.projectTile}>
-              <Image src="/cast/groombell.png" alt="" width={1024} height={1024} sizes="(min-width: 56rem) 200px, 40vw" />
+              <Image src="/cast/groombell-mulberry.png" alt="" width={1024} height={1024} sizes="(min-width: 56rem) 200px, 40vw" />
               <span className={styles.projectCaption}><span>PRODUCT DESIGN</span><strong>Groombell</strong></span>
             </a>
             <a href="https://www.youtube.com/@PipOffCourse" className={styles.projectTile}>
