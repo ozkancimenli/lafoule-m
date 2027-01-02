@@ -90,7 +90,8 @@ export default function Home(): JSX.Element {
                   Marblinco: <span className='text-[#FFCE28]'>Robot Run</span>
                 </h3>
                 <p className='mt-3 text-sm sm:text-base text-[#B5C0D6] leading-relaxed'>
-                  4,000 plates. Not one more. Escape a robot factory, hack traffic and evade drones. Available on iPhone.
+                  4,000 plates. Not one more. Escape a robot factory, hack
+                  traffic and evade drones. Available on iPhone.
                 </p>
               </div>
               <div className='mt-6 flex flex-wrap items-center gap-3'>
@@ -162,7 +163,9 @@ export default function Home(): JSX.Element {
       </section>
 
       <div className='w-full max-w-7xl px-5 sm:px-8 pb-16'>
-        <p className='mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#FFCE28]'>Beyond the games</p>
+        <p className='mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#FFCE28]'>
+          Beyond the games
+        </p>
         <MoreProjects />
       </div>
       {/* 3. Zeroline Universe Portal Banner */}

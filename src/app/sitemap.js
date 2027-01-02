@@ -123,7 +123,11 @@ export default function sitemap() {
   }));
 
   // Kategori sayfaları noindex olduğu için site haritasına girmez.
-  const venturaPages = ['/ventura', '/ventura/wiki', ...VENTURA_ENTRIES.map(entry => '/ventura/wiki/' + entry.slug)].map(route => ({
+  const venturaPages = [
+    '/ventura',
+    '/ventura/wiki',
+    ...VENTURA_ENTRIES.map(entry => '/ventura/wiki/' + entry.slug),
+  ].map(route => ({
     url: siteUrl + route,
     lastModified: new Date('2027-01-02'),
     changeFrequency: 'weekly',
