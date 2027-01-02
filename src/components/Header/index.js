@@ -2,19 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
-import { AppleIcon, GithubIcon, YoutubeIcon } from '../Icons';
+import { GithubIcon, YoutubeIcon } from '../Icons';
 import siteMetadata from '../../utils/siteMetaData';
-import { MARBLINCO_APP_STORE } from '../../data/studio';
 import { cx } from '../../utils';
 
 const NAV_ITEMS = [
+  { label: 'Work', href: '/#selected-work', activePath: '/' },
   { label: 'Games', href: '/games' },
-  { label: 'Marblinco', href: '/marblinco' },
-  { label: 'Outbreak', href: '/outbreak' },
-  { label: 'Zeroline', href: '/zeroline' },
-  { label: 'Devlog', href: '/blogs' },
+  { label: 'Ventura', href: '/ventura' },
+  { label: 'Writing', href: '/blogs' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -23,197 +21,94 @@ const Header = () => {
   const pathname = usePathname() || '/';
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const buttonRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY >= 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY >= 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKeyDown = e => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
+        buttonRef.current?.focus();
       }
     };
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onResize = e => { if (e.matches) setMenuOpen(false); };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    wide.addEventListener('change', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      wide.removeEventListener('change', onResize);
+    };
   }, [menuOpen]);
 
+  const hasSkipTarget = pathname === '/' || pathname.startsWith('/ventura');
   return (
-    <header
-      className={cx(
-        'fixed top-0 inset-x-0 z-50 h-[72px] transition-all duration-300',
-        scrolled || menuOpen
-          ? 'bg-[#07080B]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
-          : 'bg-gradient-to-b from-[#07080B]/80 via-[#07080B]/40 to-transparent border-b border-transparent'
-      )}
-    >
-      <div className='max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4'>
+    <header className={cx(
+      'fixed top-0 inset-x-0 z-50 h-[72px] transition-colors duration-300',
+      scrolled || menuOpen
+        ? 'bg-[#07080B]/95 backdrop-blur-xl border-b border-white/10'
+        : 'bg-[#07080B]/90 border-b border-white/10'
+    )}>
+      {hasSkipTarget && <a href="#content" className="fixed top-2 left-2 z-[60] -translate-y-24 focus:translate-y-0 rounded-md bg-[#FFCE28] text-[#07080B] px-4 py-3 font-semibold">Skip to content</a>}
+      <div className="relative max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
         <Logo />
-
-        <nav
-          aria-label='Primary navigation'
-          className='hidden lg:flex items-center gap-5 xl:gap-7'
-        >
-          {NAV_ITEMS.map(item => {
-            const isActive =
-              pathname === item.href ||
-              (item.href !== '/' && pathname.startsWith(`${item.href}/`));
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cx(
-                  'relative font-mono text-xs uppercase tracking-[0.16em] py-1 transition-colors',
-                  isActive
-                    ? 'text-[#FFCE28]'
-                    : 'text-[#C6CDD9] hover:text-white'
-                )}
-              >
-                {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden='true'
-                    className='absolute -bottom-1 left-0 right-0 h-[2px] bg-[#FFCE28]'
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className='hidden lg:flex items-center gap-4'>
-          <a
-            href={siteMetadata.youtube || 'https://www.youtube.com/@Marblinco'}
-            rel='noopener noreferrer'
-            target='_blank'
-            aria-label='YouTube channel'
-            className='w-5 h-5 text-[#96A0B5] hover:text-white transition-colors'
-          >
-            <YoutubeIcon />
-          </a>
-          <a
-            href={siteMetadata.github}
-            rel='noopener noreferrer'
-            target='_blank'
-            aria-label='GitHub profile'
-            className='w-5 h-5 text-[#96A0B5] hover:text-white transition-colors fill-current'
-          >
-            <GithubIcon className='fill-current' />
-          </a>
-          <a
-            href={MARBLINCO_APP_STORE}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='inline-flex items-center gap-2 rounded-full bg-[#FFCE28] hover:bg-[#FFD852] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#07080B] transition-all'
-          >
-            <AppleIcon className='w-3.5 h-3.5' />
-            Play Marblinco
-          </a>
-        </div>
-
         <button
-          type='button'
-          onClick={() => setMenuOpen(prev => !prev)}
-          aria-label='Toggle navigation menu'
+          ref={buttonRef}
+          type="button"
+          onClick={() => setMenuOpen(open => !open)}
           aria-expanded={menuOpen}
-          aria-controls='mobile-studio-nav'
-          className='lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 bg-[#0E1016]/80 text-[#F4F5F7] hover:border-[#FFCE28]/60 transition-colors'
+          aria-controls="site-primary-menu"
+          className="lg:hidden min-h-11 inline-flex items-center gap-2 px-3 rounded-md border border-white/20 text-sm font-semibold text-[#F4F5F7] hover:border-[#FFCE28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCE28]"
         >
-          <span className='sr-only'>Menu</span>
-          <div className='w-5 h-4 relative flex flex-col justify-between'>
-            <span
-              className={cx(
-                'block w-full h-0.5 bg-current rounded-full transition-transform duration-200 origin-center',
-                menuOpen && 'translate-y-[7px] rotate-45'
-              )}
-            />
-            <span
-              className={cx(
-                'block w-full h-0.5 bg-current rounded-full transition-opacity duration-200',
-                menuOpen && 'opacity-0'
-              )}
-            />
-            <span
-              className={cx(
-                'block w-full h-0.5 bg-current rounded-full transition-transform duration-200 origin-center',
-                menuOpen && '-translate-y-[7px] -rotate-45'
-              )}
-            />
-          </div>
+          {menuOpen ? 'Close' : 'Menu'}
+          <span aria-hidden="true" className="text-[#FFCE28]">{menuOpen ? '×' : '☰'}</span>
         </button>
-      </div>
-
-      {menuOpen && (
         <nav
-          id='mobile-studio-nav'
-          aria-label='Mobile navigation'
-          className='lg:hidden bg-[#07080B] border-b border-white/15 px-5 sm:px-8 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.9)]'
+          id="site-primary-menu"
+          aria-label="Primary"
+          className={cx(
+            'lg:flex lg:items-center lg:gap-5 lg:static lg:bg-transparent lg:border-0 lg:p-0 lg:max-h-none lg:overflow-visible',
+            menuOpen
+              ? 'flex flex-col gap-4 absolute top-[71px] left-0 right-0 bg-[#0B1014] border-b border-white/15 p-5 max-h-[calc(100dvh-72px)] overflow-auto'
+              : 'hidden'
+          )}
         >
-          <ul className='flex flex-col divide-y divide-white/10'>
+          <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4 xl:gap-6">
             {NAV_ITEMS.map(item => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== '/' && pathname.startsWith(`${item.href}/`));
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={cx(
-                      'block py-3.5 font-display text-2xl font-bold uppercase tracking-wider transition-colors',
-                      isActive ? 'text-[#FFCE28]' : 'text-[#F4F5F7]'
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
+              const current = item.activePath || item.href;
+              const isActive = pathname === current ||
+                (current !== '/' && pathname.startsWith(current + '/'));
+              return <li key={item.href}>
+                <Link href={item.href} onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cx(
+                    'relative min-h-10 flex items-center lg:min-h-10 font-mono text-xs uppercase tracking-[0.11em] py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCE28] focus-visible:outline-offset-2',
+                    isActive ? 'text-[#FFCE28] font-bold underline underline-offset-8 decoration-2' : 'text-[#C6CDD9] hover:text-white'
+                  )}
+                >{item.label}</Link>
+              </li>;
             })}
           </ul>
-          <div className='mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4'>
-            <a
-              href={MARBLINCO_APP_STORE}
-              target='_blank'
-              rel='noopener noreferrer'
-              onClick={() => setMenuOpen(false)}
-              className='inline-flex items-center gap-2 rounded-lg bg-[#FFCE28] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#07080B]'
-            >
-              <AppleIcon className='w-3.5 h-3.5' />
-              Play Marblinco
+          <div className="flex items-center gap-4 border-t border-white/10 pt-3 lg:border-0 lg:pt-0">
+            <a href={siteMetadata.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube channel" className="min-h-10 min-w-10 flex items-center justify-center text-[#96A0B5] hover:text-white focus-visible:outline focus-visible:outline-[#FFCE28]">
+              <YoutubeIcon className="w-5 h-5" />
             </a>
-            <div className='flex items-center gap-4'>
-              <a
-                href={
-                  siteMetadata.youtube || 'https://www.youtube.com/@Marblinco'
-                }
-                rel='noopener noreferrer'
-                target='_blank'
-                aria-label='YouTube channel'
-                className='w-6 h-6 text-[#96A0B5] hover:text-white'
-              >
-                <YoutubeIcon />
-              </a>
-              <a
-                href={siteMetadata.github}
-                rel='noopener noreferrer'
-                target='_blank'
-                aria-label='GitHub profile'
-                className='w-6 h-6 text-[#96A0B5] hover:text-white fill-current'
-              >
-                <GithubIcon className='fill-current' />
-              </a>
-            </div>
+            <a href={siteMetadata.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="min-h-10 min-w-10 flex items-center justify-center text-[#96A0B5] hover:text-white focus-visible:outline focus-visible:outline-[#FFCE28]">
+              <GithubIcon className="fill-current w-5 h-5" />
+            </a>
           </div>
         </nav>
-      )}
+      </div>
     </header>
   );
 };
-
 export default Header;

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const redirectList = JSON.parse(readFileSync(new URL('./redirects.json', import.meta.url), 'utf8'));
 import createMDX from '@next/mdx';
 import remarkGfm from 'remark-gfm';
@@ -33,6 +34,24 @@ const nextConfig = {
   async redirects() {
     // Silinen otomatik kopya yazılar asıl yazıya kalıcı yönlenir (2026-11-07).
     return redirectList;
+  },
+  async headers() {
+    // Immutable, reviewed workshop snapshot. Its single inline script includes the WASM bytes.
+    const html = readFileSync(new URL('./public/ventura/mezetsi-v6.html', import.meta.url), 'utf8');
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    if (scripts.length !== 1) throw new Error('Expected one embedded workshop script');
+    const scriptHash = createHash('sha256').update(scripts[0][1]).digest('base64');
+    return [{
+      source: '/ventura/mezetsi-v6.html',
+      headers: [
+        { key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'sha256-" + scriptHash + "' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox allow-scripts" },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+        { key: 'Referrer-Policy', value: 'no-referrer' },
+        { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), microphone=()' },
+        { key: 'X-Robots-Tag', value: 'noindex' },
+      ],
+    }];
   },
   compress: true,
   poweredByHeader: false,

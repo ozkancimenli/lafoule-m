@@ -1,9 +1,9 @@
 const siteMetadata = {
-  title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
+  title: 'Ozkan Cimenli | Developer, Writer & Creator',
   author: 'Ozkan Cimenli',
   headerTitle: 'Ozkan Cimenli',
   description:
-    'Games, animated shorts and apps by Ozkan Cimenli. Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
+    'Games, software, stories and experiments by Ozkan Cimenli. Explore Ventura, his projects and development notes.',
   language: 'en-us',
   theme: 'dark',
   siteUrl: 'https://www.ozkancimenli.com',
@@ -17,7 +17,10 @@ const siteMetadata = {
   locale: 'en-US',
   keywords: [
     'Ozkan Cimenli',
-    'Solo game studio',
+    'Independent developer',
+    'Writer',
+    'Ventura',
+    'Open-source experiments',
     'Indie game developer',
     'iPhone games',
     'Mac games',
@@ -31,16 +34,16 @@ const siteMetadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.ozkancimenli.com',
-    title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
+    title: 'Ozkan Cimenli | Developer, Writer & Creator',
     description:
-      'Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
+      'Explore Ventura, games, apps, animation and writing by Ozkan Cimenli.',
     siteName: 'Ozkan Cimenli',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ozkan Cimenli | Marblinco, Dead Drop & Outbreak',
+    title: 'Ozkan Cimenli | Developer, Writer & Creator',
     description:
-      'Explore Marblinco, Dead Drop, Outbreak, Pip Off Course and Groombell.',
+      'Explore Ventura, games, apps, animation and writing by Ozkan Cimenli.',
     creator: '@cimenliozkan1',
   },
 };

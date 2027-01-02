@@ -35,6 +35,16 @@ export default function GamesPage() {
           </p>
         </header>
 
+        <section className='grid gap-5 rounded-2xl border border-[#b68e50]/50 bg-[#0f2429] p-5 sm:p-7 md:grid-cols-2 md:items-center'>
+          <Image src='/ventura/mezetsi-preview.png' alt='Playable Ventura Mezetsi prototype showing a small isometric town' width={1024} height={850} sizes='(min-width: 768px) 40vw, 100vw' className='w-full h-auto rounded-lg' />
+          <div>
+            <p className='font-mono text-xs uppercase tracking-widest text-[#ffce80]'>Browser prototype · In development</p>
+            <h2 className='mt-2 font-display text-4xl sm:text-5xl font-bold uppercase'>Ventura</h2>
+            <p className='mt-3 text-[#cbd5d2] leading-relaxed'>A simulation-driven fantasy world. Explore the standalone Mezetsi workshop and its emerging history.</p>
+            <div className='mt-5 flex flex-wrap gap-3'><Link href='/ventura' className='min-h-11 inline-flex items-center rounded-md bg-[#ffce80] px-4 py-3 font-semibold text-[#09191e]'>Explore Ventura →</Link><Link href='/ventura/wiki' className='min-h-11 inline-flex items-center rounded-md border border-[#b68e50] px-4 py-3 font-semibold text-white'>World wiki →</Link></div>
+          </div>
+        </section>
+
         {/* 01 · Marblinco: Robot Run */}
         <section className='rounded-3xl border border-[#2EE6FF]/30 bg-gradient-to-br from-[#0E152B] via-[#090E1D] to-[#07080B] p-7 sm:p-10 grid gap-10 lg:grid-cols-12 items-center'>
           <div className='lg:col-span-6'>

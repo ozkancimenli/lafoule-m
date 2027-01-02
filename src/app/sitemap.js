@@ -1,6 +1,7 @@
 import { getAllBlogs } from '../lib/blog';
 import siteMetadata from '../utils/siteMetaData';
 import { slug } from 'github-slugger';
+import { VENTURA_ENTRIES } from '../data/ventura';
 
 export default function sitemap() {
   const siteUrl = siteMetadata.siteUrl;
@@ -122,5 +123,11 @@ export default function sitemap() {
   }));
 
   // Kategori sayfaları noindex olduğu için site haritasına girmez.
-  return [...staticPages, ...blogPages];
+  const venturaPages = ['/ventura', '/ventura/wiki', ...VENTURA_ENTRIES.map(entry => '/ventura/wiki/' + entry.slug)].map(route => ({
+    url: siteUrl + route,
+    lastModified: new Date('2027-01-02'),
+    changeFrequency: 'weekly',
+    priority: route === '/ventura' ? 0.9 : 0.7,
+  }));
+  return [...staticPages, ...venturaPages, ...blogPages];
 }

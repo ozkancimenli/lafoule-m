@@ -39,8 +39,7 @@ const Footer = () => {
           <div className='lg:col-span-4'>
             <Logo />
             <p className='mt-4 text-sm text-[#96A0B5] leading-relaxed max-w-xs'>
-              Independent solo game studio crafting 3D worlds for iPhone and Mac
-              on one Mac Studio.
+              Independent creator building games, software, animation and stories.
             </p>
             <div className='mt-6 flex items-center gap-4'>
               <a
@@ -88,6 +87,8 @@ const Footer = () => {
                   All Games
                 </Link>
               </li>
+              <li><Link href='/ventura' className='hover:text-white transition-colors'>Ventura</Link></li>
+              <li><Link href='/ventura/wiki' className='hover:text-white transition-colors'>Ventura Wiki</Link></li>
               <li>
                 <Link
                   href='/marblinco'
@@ -133,7 +134,7 @@ const Footer = () => {
                   href='/blogs'
                   className='hover:text-white transition-colors'
                 >
-                  Devlog
+                  Writing
                 </Link>
               </li>
               <li>

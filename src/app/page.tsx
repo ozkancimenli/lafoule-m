@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getAllBlogs, BlogPost } from '../lib/blog';
 import MoreProjects from '../components/Studio/MoreProjects';
-import HeroStage from '../components/Home/HeroStage';
+import CreatorHero from '../components/Creator/CreatorHero';
 import LaunchAlertForm from '../components/Studio/LaunchAlertForm';
 import {
   AppleIcon,
@@ -27,8 +27,8 @@ export default function Home(): JSX.Element {
 
   return (
     <main className='w-full flex flex-col items-center bg-[#07080B] text-[#F4F5F7]'>
-      {/* 1. Marblinco-First Cinematic Hero Stage (01 Marblinco / 02 Outbreak) */}
-      <HeroStage />
+      {/* Creator-first entry point; titles are explored in the work sections below. */}
+      <CreatorHero />
 
       {/* 2. Featured Games Gateway (Multi-Page Hub) */}
       <section
@@ -38,7 +38,7 @@ export default function Home(): JSX.Element {
         <div className='flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8'>
           <div>
             <p className='font-mono text-xs uppercase tracking-[0.24em] text-[#FFCE28]'>
-              Studio Slate &middot; iPhone &amp; Mac
+              Selected worlds &middot; Games
             </p>
             <h2 className='mt-1.5 font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.9]'>
               Flagship Games
@@ -90,9 +90,7 @@ export default function Home(): JSX.Element {
                   Marblinco: <span className='text-[#FFCE28]'>Robot Run</span>
                 </h3>
                 <p className='mt-3 text-sm sm:text-base text-[#B5C0D6] leading-relaxed'>
-                  4,000 plates. Not one more. Escape a robot factory across 3
-                  neon zones, hack traffic, surf ROUTE VIP rides, and beat 5-HP
-                  Boss Drones. Free on iPhone.
+                  4,000 plates. Not one more. Escape a robot factory, hack traffic and evade drones. Available on iPhone.
                 </p>
               </div>
               <div className='mt-6 flex flex-wrap items-center gap-3'>
@@ -131,7 +129,7 @@ export default function Home(): JSX.Element {
               />
               <span className='absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#07080B]/80 border border-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5B800]'>
                 <span className='w-1.5 h-1.5 rounded-full bg-[#E53935] animate-pulse-live' />
-                02 &middot; Kickstarter Soon
+                02 &middot; In development
               </span>
             </div>
 
@@ -141,8 +139,7 @@ export default function Home(): JSX.Element {
                   Outbreak: Ashford
                 </h3>
                 <p className='mt-3 text-sm sm:text-base text-[#96A0B5] leading-relaxed'>
-                  The end of the world is trending. A 4-player co-op zombie FPS
-                  for iPhone and Mac.
+                  A story-driven mobile adventure in the Zeroline universe.
                 </p>
               </div>
               <div className='mt-6 flex flex-wrap items-center gap-3'>
@@ -165,6 +162,7 @@ export default function Home(): JSX.Element {
       </section>
 
       <div className='w-full max-w-7xl px-5 sm:px-8 pb-16'>
+        <p className='mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#FFCE28]'>Beyond the games</p>
         <MoreProjects />
       </div>
       {/* 3. Zeroline Universe Portal Banner */}
@@ -227,7 +225,7 @@ export default function Home(): JSX.Element {
         </div>
       </section>
 
-      {/* 4. Broadcast Channels & Latest Devlogs */}
+      {/* 4. Broadcast Channels & Latest Writing */}
       <section
         id='studio'
         className='w-full max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-8 space-y-16'
@@ -239,7 +237,7 @@ export default function Home(): JSX.Element {
                 Broadcast &amp; Shorts
               </p>
               <h2 className='mt-1.5 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight'>
-                Watch the Worlds Live
+                Films &amp; Creator Stories
               </h2>
             </div>
             <Link
@@ -301,7 +299,7 @@ export default function Home(): JSX.Element {
                   Field Notes
                 </p>
                 <h2 className='mt-1.5 font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight'>
-                  Latest Devlogs
+                  Latest Writing
                 </h2>
               </div>
               <Link

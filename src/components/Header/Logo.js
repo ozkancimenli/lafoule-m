@@ -6,15 +6,14 @@ const Logo = () => {
   return (
     <Link
       href='/'
-      className='group flex items-center gap-3 text-[#F4F5F7] focus:outline-none'
+      className='group flex items-center gap-3 text-[#F4F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCE28] focus-visible:outline-offset-4'
     >
       <div className='relative w-9 h-9 rounded-lg overflow-hidden border border-white/15 bg-[#0E1016] shrink-0 transition-colors group-hover:border-[#F5B800]/60'>
         <Image
           src={logoImg}
-          alt='Ozkan Cimenli Studio'
+          alt=''
           className='w-full h-full object-cover'
           sizes='36px'
-          priority
         />
       </div>
       <div className='flex flex-col'>
@@ -22,7 +21,7 @@ const Logo = () => {
           Ozkan Cimenli
         </span>
         <span className='hidden sm:block font-mono text-[10px] tracking-[0.22em] uppercase text-[#96A0B5] mt-1'>
-          Solo Game Studio
+          Creator &amp; Developer
         </span>
       </div>
     </Link>
