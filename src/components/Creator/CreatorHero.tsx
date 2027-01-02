@@ -16,16 +16,28 @@ export default function CreatorHero() {
             <Link href="/blogs" className={styles.subtle}>Read the build logs <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <figure className={styles.feature}>
-          <div className={styles.featureTop}><span>FIELD NOTE / 001</span><span>VENTURA · JAN 2027</span></div>
-          <Link href="/ventura" className={styles.featureImage} aria-label="Explore Ventura and the Mezetsi prototype">
-            <Image src="/ventura/mezetsi-preview.png" alt="The actual isometric Mezetsi prototype: a village, windmill, bridge and river" width={1024} height={850} sizes="(min-width: 56rem) 49vw, 100vw" fetchPriority="high" priority />
+        <section className={styles.feature} aria-label="Selected creative portfolio">
+          <div className={styles.featureTop}><span>THE WORK IN PROGRESS</span><span>JAN 2027</span></div>
+          <div className={styles.montage}>
+            <Link href="/ventura" className={styles.conceptTile}>
+              <Image src="/ventura/tavern-concept.jpg" alt="Ventura concept art of a candlelit fantasy tavern" width={1280} height={720} sizes="(min-width: 56rem) 45vw, 100vw" fetchPriority="high" priority />
+              <span className={styles.tileCaption}><span>WORLD BUILDING · CONCEPT ART</span><strong>Ventura</strong><span aria-hidden="true">↗</span></span>
+            </Link>
+            <a href="https://groombell.com" className={styles.projectTile}>
+              <Image src="/cast/groombell.png" alt="" width={1024} height={1024} sizes="(min-width: 56rem) 200px, 40vw" />
+              <span className={styles.projectCaption}><span>PRODUCT DESIGN</span><strong>Groombell</strong></span>
+            </a>
+            <a href="https://www.youtube.com/@PipOffCourse" className={styles.projectTile}>
+              <Image src="/cast/pip.png" alt="" width={1254} height={1254} sizes="(min-width: 56rem) 200px, 40vw" />
+              <span className={styles.projectCaption}><span>ANIMATION</span><strong>Pip Off Course</strong></span>
+            </a>
+          </div>
+          <Link href="/ventura/mezetsi-v6.html" className={styles.workshop}>
+            <Image src="/ventura/mezetsi-preview.png" alt="" width={1024} height={850} sizes="96px" />
+            <div><p>WORKSHOP · PLAYABLE PROTOTYPE</p><strong>Mezetsi test yard</strong><span>Six puzzles, built with Qwen and Blood.</span></div>
+            <span className={styles.workshopArrow} aria-hidden="true">↗</span>
           </Link>
-          <figcaption className={styles.featureBottom}>
-            <div><p>IN THE WORKSHOP</p><h2>Ventura</h2><span>One early window into a much wider world.</span></div>
-            <Link href="/ventura" className={styles.featureLink}>Explore <span aria-hidden="true">↗</span></Link>
-          </figcaption>
-        </figure>
+        </section>
       </div>
       <nav aria-label="Explore the portfolio" className={styles.lanes} id="selected-work">
         <Link href="/games"><span>01 / GAMES</span><strong>Worlds to play</strong><span aria-hidden="true">↗</span></Link>
